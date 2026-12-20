@@ -4,259 +4,1282 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>도쿄 4박 5일 일정표 (2027.01.08 ~ 01.12)</title>
-  <meta name="description" content="2027.01.08(금)~01.12(화) 도쿄 4박 5일 1안·2안 여행 일정표" />
-  <meta name="theme-color" content="#3182f6" />
-
+  <meta name="description" content="2027.01.08(금)~01.12(화) 도쿄 4박 5일 날짜·시간별 여행 일정표 (1안 & 2안)" />
+  <meta name="theme-color" content="#2563eb" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🗼 도쿄 4박 5일 여행 일정표 (1/8 금 ~ 1/12 화)" />
-  <meta property="og:description" content="1안(가마쿠라·고엔지 + 월 디즈니 종일) vs 2안(도심 맛집 + 토 디즈니 After 3) 한눈에 보는 시간표 & 동선" />
-  <meta property="og:image" content="./assets/img/icon.svg" />
-
+  <meta property="og:title" content="🗼 도쿄 4박 5일 날짜·시간별 일정표 (1/8 금 ~ 1/12 화)" />
+  <meta property="og:description" content="1안(가마쿠라·고엔지 + 월 디즈니 종일) / 2안(도심 맛집 + 토 디즈니 15시) 시간대별 동선표" />
   <link rel="icon" type="image/svg+xml" href="./assets/img/icon.svg" />
-  <link rel="apple-touch-icon" href="./assets/img/icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <style>
+    :root, html[data-theme="light"] {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --sub-bg: #f1f5f9;
+      --row-alt: #fafbfd;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --food-bg: #fff1f2; --food-fg: #e11d48; --food-bd: #fecdd3;
+      --spot-bg: #ecfdf5; --spot-fg: #059669; --spot-bd: #a7f3d0;
+      --move-bg: #eff6ff; --move-fg: #2563eb; --move-bd: #bfdbfe;
+      --stay-bg: #f1f5f9; --stay-fg: #475569; --stay-bd: #cbd5e1;
+      --warn-bg: #fffbeb; --warn-fg: #b45309; --warn-bd: #fde68a;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #151e32;
+      --sub-bg: #1e293b;
+      --row-alt: #182238;
+      --border: #28354f;
+      --border-strong: #3b4c6b;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(59, 130, 246, 0.4);
+      --food-bg: rgba(244, 63, 94, 0.16); --food-fg: #fda4af; --food-bd: rgba(244, 63, 94, 0.35);
+      --spot-bg: rgba(16, 185, 129, 0.16); --spot-fg: #6ee7b7; --spot-bd: rgba(16, 185, 129, 0.35);
+      --move-bg: rgba(59, 130, 246, 0.16); --move-fg: #93c5fd; --move-bd: rgba(59, 130, 246, 0.35);
+      --stay-bg: rgba(148, 163, 184, 0.15); --stay-fg: #cbd5e1; --stay-bd: rgba(148, 163, 184, 0.3);
+      --warn-bg: rgba(245, 158, 11, 0.15); --warn-fg: #fcd34d; --warn-bd: rgba(245, 158, 11, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 14px 64px; }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      padding: 14px 0 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Big Plan A / Plan B Switch */
+    .plan-switch {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .plan-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-sub);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .plan-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .icon-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Top Menu Tabs */
+    .menu-tabs {
+      display: flex;
+      gap: 4px;
+      margin-top: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    .menu-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .menu-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Flight & Hotel Summary Bar */
+    .booking-bar {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .booking-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .booking-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .booking-drawer { grid-template-columns: 1fr 1fr; }
+    }
+    .mini-card {
+      background: var(--sub-bg);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Date Cards Bar (딱딱 끊어지는 날짜 선택 카드) */
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    @media (min-width: 680px) {
+      .date-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .date-card {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .date-card:hover {
+      border-color: var(--primary);
+    }
+    .date-card.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .date-card .dc-top {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .date-card .dc-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .date-card.active .dc-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Day Schedule Block (시간별 딱딱 정렬된 테이블형 블록) */
+    .day-block {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .day-block-head {
+      padding: 13px 16px;
+      background: var(--sub-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-head-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .day-badge {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .day-date {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .day-theme {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .day-pass {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Strict Time-Slot Rows */
+    .time-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .time-row {
+      border-bottom: 1px solid var(--border);
+    }
+    .time-row:last-child {
+      border-bottom: none;
+    }
+    .time-row:nth-child(even) {
+      background: var(--row-alt);
+    }
+    .td-time {
+      width: 74px;
+      padding: 12px 8px 12px 14px;
+      vertical-align: top;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+    }
+    .td-cat {
+      width: 66px;
+      padding: 12px 6px;
+      vertical-align: top;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .td-main {
+      padding: 11px 12px 11px 6px;
+      vertical-align: top;
+    }
+    .td-map {
+      width: 68px;
+      padding: 11px 14px 11px 4px;
+      vertical-align: top;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 560px) {
+      .td-time { width: 62px; padding: 11px 6px 11px 10px; font-size: 13px; }
+      .td-cat { width: 56px; padding: 11px 4px; }
+      .td-map { width: 56px; padding: 11px 10px 11px 2px; }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .tag-food { background: var(--food-bg); color: var(--food-fg); border-color: var(--food-bd); }
+    .tag-spot { background: var(--spot-bg); color: var(--spot-fg); border-color: var(--spot-bd); }
+    .tag-move { background: var(--move-bg); color: var(--move-fg); border-color: var(--move-bd); }
+    .tag-stay { background: var(--stay-bg); color: var(--stay-fg); border-color: var(--stay-bd); }
+
+    .place-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .place-route {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .place-note {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+    .sub-toggle {
+      margin-top: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-sub);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-content {
+      margin-top: 5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-fg);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-map {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* 5-Day Matrix Table */
+    .matrix-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .table-scroll { overflow-x: auto; }
+    .grid-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .grid-table th, .grid-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .grid-table thead th {
+      background: var(--sub-bg);
+      font-weight: 800;
+    }
+    .grid-table .row-head {
+      width: 62px;
+      background: var(--sub-bg);
+      font-weight: 800;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (min-width: 720px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .small-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .small-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Checklist */
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 4px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .chk-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="wrap">
 
-    <!-- Minimal Sticky Top Header -->
-    <header class="topbar">
-      <div class="topbar-row">
-        <div class="title-group">
-          <h1>🗼 도쿄 4박 5일</h1>
-          <div class="title-meta">2027.01.08(금) – 01.12(화) · 성인 4인 · 1월 일몰 16:45</div>
+    <!-- Sticky Header -->
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">🗼 도쿄 4박 5일 일정표</h1>
+          <div class="brand-sub">2027.01.08(금) ~ 01.12(화) · 성인 4인 · 일몰 16:45</div>
         </div>
 
-        <div class="seg-wrap">
-          <div class="seg-control" role="tablist" aria-label="1안 2안 선택">
-            <button id="segA" onclick="setPlan('A')" class="seg-btn active">1안 · 풀코스</button>
-            <button id="segB" onclick="setPlan('B')" class="seg-btn">2안 · 여유코스</button>
-          </div>
-          <button onclick="shareLink()" class="icon-btn" title="현재 일정 링크 복사">🔗</button>
-          <button id="themeBtn" onclick="toggleTheme()" class="icon-btn" title="다크모드 전환">🌙</button>
+        <div class="plan-switch">
+          <button type="button" id="btnPlanA" data-action="plan" data-plan="A" class="plan-btn active">🅰️ 1안 · 풀코스</button>
+          <button type="button" id="btnPlanB" data-action="plan" data-plan="B" class="plan-btn">🅱️ 2안 · 여유코스</button>
+          <button type="button" id="btnTheme" data-action="theme" class="icon-btn" title="다크모드">🌙</button>
         </div>
       </div>
 
-      <nav class="main-tabs" aria-label="메뉴">
-        <button onclick="setTab('schedule')" data-tab="schedule" class="nav-tab active">일정표</button>
-        <button onclick="setTab('compare')" data-tab="compare" class="nav-tab">1안 vs 2안 비교</button>
-        <button onclick="setTab('info')" data-tab="info" class="nav-tab">예산 · 교통 · 지도</button>
-        <button onclick="setTab('check')" data-tab="check" class="nav-tab">체크리스트 <span id="chkCount" style="color:var(--brand);">0/18</span></button>
+      <nav class="menu-tabs">
+        <button type="button" data-action="tab" data-tab="timetable" class="menu-tab active">📅 날짜·시간별 일정표</button>
+        <button type="button" data-action="tab" data-tab="overview" class="menu-tab">📊 5일 한눈에 요약표</button>
+        <button type="button" data-action="tab" data-tab="compare" class="menu-tab">⚖️ 1안 vs 2안 · 예산 · 지도</button>
+        <button type="button" data-action="tab" data-tab="checklist" class="menu-tab">✅ 체크리스트 (<span id="chkBadge">0/18</span>)</button>
       </nav>
     </header>
 
-    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="toast" class="toast hidden"></div>
 
-    <!-- Compact Flight & Hotel Bar (1줄 요약, 클릭 시 상세 펼침) -->
-    <section class="res-strip">
-      <div class="res-strip-head" onclick="toggleResDetail()">
-        <div class="res-chips">
-          <span class="res-chip">✈️ <strong>KE2109</strong> (금 15:50) / <strong>KE2110</strong> (화 20:05)</span>
-          <span class="res-chip">🏨 <strong>몬토레 긴자</strong>(2박) → <strong>히즈 긴자</strong>(2박)</span>
+    <!-- Compact 1-Line Flight & Hotel Bar -->
+    <section class="booking-bar">
+      <div class="booking-summary" data-action="toggle-booking">
+        <div>
+          ✈️ <b>KE2109</b>(1/8 금 15:50) · <b>KE2110</b>(1/12 화 20:05) &nbsp;|&nbsp;
+          🏨 <b>몬토레 긴자</b>(2박) → <b>히즈 긴자</b>(2박)
         </div>
-        <span id="resChevron" style="font-size:12px;font-weight:700;color:var(--brand);">자세히 ▼</span>
+        <span id="bookingToggleTxt" style="color:var(--primary);font-weight:800;">예약정보 펼치기 ▼</span>
       </div>
 
-      <div id="resDetail" class="res-detail hidden">
-        <div class="res-box">
+      <div id="bookingDrawer" class="booking-drawer hidden">
+        <div class="mini-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong>✈️ 대한항공 확정편 (위탁수하물 1인 1개)</strong>
-            <button onclick="copyTxt('DT3NN2', '예약번호 DT3NN2 복사됨!', event)" class="mini-btn mono">예약번호 DT3NN2 📋</button>
+            <b>✈️ 대한항공 확정편 (위탁수하물 1인 1개)</b>
+            <button type="button" data-action="copy" data-copy="DT3NN2" class="small-btn mono">예약번호 DT3NN2 📋</button>
           </div>
-          <div>• 출국: 1/8(금) <b>15:50</b> 김포 → <b>17:50</b> 하네다 T3 (KE2109)</div>
-          <div>• 귀국: 1/12(화) <b>20:05</b> 하네다 T3 → <b>22:35</b> 김포 (KE2110)</div>
-          <div style="color:var(--warn);font-weight:600;margin-top:3px;">※ 화요일 17:40까지 하네다 T3 도착 → 수하물 부치기 전 세관 단말 여권 터치(면세 환급)</div>
+          <div>• 가는 편: <b>1/8(금) 15:50</b> 김포 → <b>17:50</b> 하네다 T3 (KE2109)</div>
+          <div>• 오는 편: <b>1/12(화) 20:05</b> 하네다 T3 → <b>22:35</b> 김포 (KE2110)</div>
+          <div style="color:var(--warn-fg);font-weight:700;">※ 1/12(화) 17:40 하네다 T3 도착 → 수하물 부치기 전 세관 단말 여권 터치(면세 환급)</div>
         </div>
-
-        <div class="res-box">
+        <div class="mini-card">
           <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-            <strong>🏨 긴자 숙소 2곳 (도보 10분 거리 · Day 3 이사)</strong>
-            <span style="color:var(--text-muted);font-size:12px;">1인 42.2만 원 결제완료</span>
+            <b>🏨 숙소 2곳 (도보 10분 거리 · 1/10 아침 짐 이동)</b>
+            <span style="color:var(--text-muted);">1인 42.2만 결제완료</span>
           </div>
-          <div>• 1/8~10 <b>호텔 몬토레 긴자</b> (커넥팅룸 · 취소 ~1/4 00시) <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%A2%E3%83%B3%E3%83%88%E3%83%AC%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;">지도↗</a></div>
-          <div>• 1/10~12 <b>히즈 호텔 긴자</b> (아파트·세탁기 · 취소 ~1/3 00시) <a href="https://www.google.com/maps/search/?api=1&query=HIZ+HOTEL+Ginza" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;">지도↗</a></div>
-          <div style="color:var(--warn);font-weight:600;margin-top:3px;">⚠️ 히즈 호텔: 4인 침구 확인 &amp; 1/10 오전 짐 보관 메시지 필수</div>
+          <div>• 1/8~10 <b>호텔 몬토레 긴자</b> (취소 ~1/4 00시) <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%A2%E3%83%B3%E3%83%88%E3%83%AC%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;">지도↗</a></div>
+          <div>• 1/10~12 <b>히즈 호텔 긴자</b> (취소 ~1/3 00시) <a href="https://www.google.com/maps/search/?api=1&query=HIZ+HOTEL+Ginza" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;">지도↗</a></div>
+          <div style="color:var(--warn-fg);font-weight:700;">⚠️ 히즈 호텔: 성인 4인 침구 확인 &amp; 1/10 오전 짐 보관 사전 메시지 필수</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 1: SCHEDULE ==================== -->
-    <main id="view-schedule">
-      <!-- 5-Day At-A-Glance Timetable -->
-      <section class="section-card">
-        <div class="section-head">
-          <h2 class="section-title">🗓️ 5일 한눈에 시간표 <span style="font-weight:500;font-size:12px;color:var(--text-muted);">(요일 클릭 시 아래 상세 이동)</span></h2>
-          <span id="planTagline" style="font-size:12px;color:var(--text-sub);font-weight:600;"></span>
-        </div>
-        <div class="tt-scroll">
-          <table class="tt-grid">
-            <thead id="timetableHead"></thead>
-            <tbody id="timetableBody"></tbody>
-          </table>
-        </div>
-      </section>
+    <!-- ==================== TAB 1: DATE & TIME TIMETABLE ==================== -->
+    <main id="panel-timetable">
+      <!-- Date Selector Cards -->
+      <div id="dateCards" class="date-grid"></div>
 
-      <!-- Day Selector Pills -->
-      <div class="day-bar">
-        <div class="day-tabs">
-          <button onclick="setDay(1)" data-day="1" class="day-btn active">Day 1 · 금</button>
-          <button onclick="setDay(2)" data-day="2" class="day-btn">Day 2 · 토</button>
-          <button onclick="setDay(3)" data-day="3" class="day-btn">Day 3 · 일</button>
-          <button onclick="setDay(4)" data-day="4" class="day-btn">Day 4 · 월</button>
-          <button onclick="setDay(5)" data-day="5" class="day-btn">Day 5 · 화</button>
-          <button onclick="setDay('ALL')" data-day="ALL" class="day-btn">5일 전체 펼치기</button>
+      <!-- Time-by-Time Schedule Table Output -->
+      <div id="scheduleOutput"></div>
+    </main>
+
+    <!-- ==================== TAB 2: 5-DAY AT-A-GLANCE MATRIX ==================== -->
+    <section id="panel-overview" class="hidden">
+      <div class="matrix-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <h2 style="margin:0;font-size:16px;font-weight:800;" id="matrixTitle">📊 1안 — 5일 한눈에 요약 시간표</h2>
+          <span style="font-size:12px;color:var(--text-muted);">요일 헤더를 누르면 해당 날짜 시간표로 이동합니다</span>
+        </div>
+        <div class="table-scroll">
+          <table class="grid-table">
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Numbered Step-by-Step Timeline -->
-      <div id="timelineOutput"></div>
-    </main>
-
-    <!-- ==================== VIEW 2: COMPARE ==================== -->
-    <section id="view-compare" class="hidden">
-      <div class="section-card">
-        <h2 class="section-title" style="margin-bottom:12px;">⚖️ 1안 vs 2안 핵심 비교</h2>
-        <div class="clean-table-wrap">
-          <table class="clean-table">
+      <div class="matrix-card">
+        <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🔍 맛집 정기휴무 &amp; 3연휴(1/11 성인의 날) 충돌 점검</h3>
+        <div class="table-scroll">
+          <table class="grid-table">
             <thead>
-              <tr><th style="width:110px;">항목</th><th>🅰️ 1안 — 동서 종단 풀코스</th><th>🅱️ 2안 — 동쪽·도심 여유 코스</th></tr>
+              <tr><th>가게명</th><th>정기휴무</th><th>1안 배치</th><th>2안 배치</th><th>판정</th></tr>
             </thead>
             <tbody>
-              <tr><td><b>일정 요약</b></td><td>금 신바시 → <b>토 가마쿠라·고엔지</b> → 일 아사쿠사·아키하바라 → <b>월 디즈니 종일</b> → 화 쓰키지·시부야·시바코엔</td><td>금 긴자 → <b>토 니혼바시·긴자 + 디즈니 15시~</b> → <b>일 가마쿠라·신바시</b> → 월 아사쿠사·쓰키시마 → 화 쓰키지·시부야·시바코엔</td></tr>
-              <tr><td><b>체력 난이도</b></td><td>★★★★☆ (토요일 장거리 + 월요일 디즈니 12시간)</td><td>★★☆☆☆ (전 일정 숙소 지하철 30분 내, 여유 리듬)</td></tr>
-              <tr><td><b>디즈니씨</b></td><td>1/11(월·성인의 날) <b>1-Day ¥9,900</b> 오픈런~폐장</td><td>1/9(토) <b>After 3 ¥7,900</b> 15:00~21:00 (오전런 변경 가능)</td></tr>
-              <tr><td><b>얻는 것</b></td><td>판타지 스프링스 포함 어트랙션 최다, 야키니쿠 코코치·고엔지 가챠</td><td>츠지한·하브스·오오야마·마코짱·다나카·쓰키시마 몬자 도심 맛집 올클리어</td></tr>
-              <tr><td><b>포기하는 것</b></td><td>츠지한·하브스·오오야마(긴자)·쓰키시마·다나카 제외</td><td>고엔지·신주쿠 제외, 디즈니 어트랙션 4~6개</td></tr>
-              <tr><td><b>1인 현지경비</b></td><td class="mono">약 47~57만 원 (¥55,800~67,300)</td><td class="mono">약 46~54만 원 (¥53,800~63,800)</td></tr>
+              <tr><td><b>팡 메종 긴자점</b></td><td>화요일</td><td>1/10(일) 08:30</td><td>1/9(토) 11:20</td><td>✅ 정상영업</td></tr>
+              <tr><td><b>cafe Umino tonari</b></td><td>화·수·목</td><td>1/9(토) 13:45</td><td>1/10(일) 13:30</td><td>✅ 정상영업</td></tr>
+              <tr><td><b>야키니쿠 코코치 혼점</b></td><td>월·화</td><td>1/9(토) 19:30</td><td>—</td><td>✅ 사전예약 필수</td></tr>
+              <tr><td><b>쓰키지 장외시장</b></td><td>일·공휴일</td><td>1/12(화) 07:05</td><td>1/12(화) 07:45</td><td>✅ 화요일 정상영업</td></tr>
+              <tr><td><b>야키톤 마코짱 본점</b></td><td>무휴(주말 15시~)</td><td>1/8(금) 20:00</td><td>1/10(일) 18:40</td><td>✅ 정상영업</td></tr>
+              <tr><td><b>R/Q (소토칸다)</b></td><td>일·월</td><td>1/8(금) 플랜B</td><td>1/8(금) 21:30 선택</td><td>⚠️ 금요일 밤만 가능</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPARE / BUDGET / MAPS ==================== -->
+    <section id="panel-compare" class="hidden">
+      <div class="matrix-card">
+        <h2 style="margin:0 0 10px;font-size:16px;font-weight:800;">⚖️ 1안 vs 2안 핵심 비교</h2>
+        <div class="table-scroll">
+          <table class="grid-table">
+            <thead>
+              <tr><th style="width:110px;">구분</th><th>🅰️ 1안 — 동서 종단 풀코스</th><th>🅱️ 2안 — 동쪽·도심 여유 코스</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>일정 요약</b></td><td>금 신바시 → <b>토 가마쿠라·고엔지</b> → 일 아사쿠사·아키하바라 → <b>월 디즈니 종일</b> → 화 쓰키지·시부야·시바코엔</td><td>금 긴자 모츠나베 → <b>토 츠지한·하브스 + 디즈니 15시~</b> → <b>일 가마쿠라·신바시</b> → 월 아사쿠사·쓰키시마 → 화 쓰키지·시부야·시바코엔</td></tr>
+              <tr><td><b>동선 난이도</b></td><td>★★★★☆ (토 장거리 + 월 디즈니 12시간)</td><td>★★☆☆☆ (전 일정 숙소 지하철 30분 내)</td></tr>
+              <tr><td><b>디즈니씨</b></td><td>1/11(월·성인의 날) <b>1-Day ¥9,900</b> 오픈런~21:00</td><td>1/9(토) <b>After 3 ¥7,900</b> 15:00~21:00 (오전런 전환 가능)</td></tr>
+              <tr><td><b>핵심 장점</b></td><td>판타지 스프링스 포함 어트랙션 최다, 고엔지 코코치 야키니쿠</td><td>츠지한·하브스·오오야마·다나카·쓰키시마 도심 맛집 최다, 체력 여유</td></tr>
+              <tr><td><b>1인 현지경비</b></td><td class="mono"><b>약 47~57만 원</b> (¥55,800~67,300)</td><td class="mono"><b>약 46~54만 원</b> (¥53,800~63,800)</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="section-card">
-          <h3 class="section-title" style="margin-bottom:10px;">🔍 맛집 정기휴무 충돌 검증 완료</h3>
-          <div class="clean-table-wrap">
-            <table class="clean-table">
-              <thead><tr><th>가게</th><th>휴무</th><th>1안</th><th>2안</th><th>판정</th></tr></thead>
-              <tbody>
-                <tr><td><b>팡 메종 긴자</b></td><td>화</td><td>일 아침</td><td>토 오전</td><td>✅ 통과</td></tr>
-                <tr><td><b>Umino tonari</b></td><td>화·수·목</td><td>토 오후</td><td>일 오후</td><td>✅ 통과</td></tr>
-                <tr><td><b>야키니쿠 코코치</b></td><td>월·화</td><td>토 저녁</td><td>—</td><td>✅ 예약필수</td></tr>
-                <tr><td><b>쓰키지 장외시장</b></td><td>일·공휴일</td><td>화 아침</td><td>화 아침</td><td>✅ 통과</td></tr>
-                <tr><td><b>야키톤 마코짱</b></td><td>무휴</td><td>금 저녁</td><td>일 저녁</td><td>✅ 통과</td></tr>
-                <tr><td><b>R/Q (소토칸다)</b></td><td>일·월</td><td>금 Sub</td><td>금 2차</td><td>⚠️ 금요일만</td></tr>
-              </tbody>
-            </table>
+      <!-- Budget Calculator -->
+      <div class="matrix-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:15px;font-weight:800;">💰 예상 경비 계산기 (숙박 1인 42.2만 결제완료 · 항공 제외)</h3>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="fxText" class="day-pass mono">100엔 = 850원</span>
+            <input id="fxSlider" type="range" min="780" max="980" step="5" value="850" style="width:110px;accent-color:var(--primary);" />
+            <button type="button" id="btnP1" data-action="person" data-mult="1" class="small-btn active">1인 기준</button>
+            <button type="button" id="btnP4" data-action="person" data-mult="4" class="small-btn">4인 총합</button>
+          </div>
+        </div>
+        <div id="budgetGrid" class="two-col"></div>
+      </div>
+
+      <!-- Key Rules & Google Maps -->
+      <div class="two-col">
+        <div class="matrix-card" style="margin-top:0;">
+          <h3 style="margin:0 0 8px;font-size:15px;font-weight:800;">⚠️ 디즈니 · 교통카드 · 신 면세 3대 주의사항</h3>
+          <div style="font-size:12.5px;line-height:1.65;color:var(--text-sub);">
+            • <b>디즈니 변경(2026.09~):</b> 무료 40주년 패스 종료 → 대기 단축은 <b>유료 DPA</b>뿐(¥1,500~2,500). 판타지 스프링스는 스탠바이 패스 또는 DPA 필수.<br/>
+            • <b>교통패스 결론:</b> 서브웨이 티켓은 손해(❌). <b>충전식 IC카드(갤럭시는 하네다 T3 실물 구매, 첫 충전 ¥3,000)</b> + 가마쿠라 패스(1안 오다큐 ¥1,640 / 2안 노리오리쿤 ¥800)만 사용!<br/>
+            • <b>신 면세 환급(2026.11~):</b> 매장 세금포함 결제 → 출국일 하네다 T3 <b>위탁수하물 부치기 전</b> 세관 단말에 여권 터치 후 환급!
           </div>
         </div>
 
-        <div class="section-card">
-          <h3 class="section-title" style="margin-bottom:10px;">🎟️ [2안 Day 2] 디즈니 옵션 A vs B 비교</h3>
-          <div class="clean-table-wrap">
-            <table class="clean-table">
-              <thead><tr><th>비교</th><th>옵션 A (15시 입장)</th><th>옵션 B (오전 오픈런)</th></tr></thead>
-              <tbody id="optCompareBody"></tbody>
-            </table>
+        <div class="matrix-card" style="margin-top:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;font-weight:800;">📍 구글맵 일본어 북마크 (24곳)</h3>
+            <input id="mapQueryInput" type="search" placeholder="가게 검색..." style="padding:4px 9px;border-radius:7px;border:1px solid var(--border-strong);background:var(--sub-bg);color:var(--text);font-size:12px;width:130px;" />
           </div>
+          <div id="mapList" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: BUDGET / TRANSIT / MAPS ==================== -->
-    <section id="view-info" class="hidden">
-      <div class="section-card">
-        <div class="section-head">
-          <h2 class="section-title">💰 예상 경비 계산기 (항공권 제외)</h2>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span id="fxLabel" class="pass-badge mono">100엔 = 850원</span>
-            <input id="fxRange" type="range" min="780" max="980" step="5" value="850" oninput="renderBudget()" style="width:110px;accent-color:var(--brand);" />
-            <button id="pBtn1" onclick="setPerson(1)" class="mini-btn active">1인</button>
-            <button id="pBtn4" onclick="setPerson(4)" class="mini-btn">4인 합계</button>
-          </div>
-        </div>
-        <div id="budgetKpis" class="grid-3"></div>
-      </div>
-
-      <div id="budgetTables" class="grid-2" style="margin-top:14px;"></div>
-
-      <div class="grid-3" style="margin-top:14px;">
-        <div class="section-card" style="margin-top:0;">
-          <h3 class="section-title" style="margin-bottom:8px;">🎢 2026.09~ 디즈니 주의</h3>
-          <div style="font-size:13px;color:var(--text-sub);line-height:1.6;">
-            • 무료 40주년 패스 종료 → 대기 단축은 <b>유료 DPA</b>뿐(¥1,500~2,500)<br/>
-            • <b>판타지 스프링스</b>는 스탠바이 패스 또는 DPA 필수<br/>
-            • 1/11(월·공휴일) 1-Day ¥9,900 / 주말 After 3 ¥7,900
-          </div>
-        </div>
-        <div class="section-card" style="margin-top:0;">
-          <h3 class="section-title" style="margin-bottom:8px;">📱 갤럭시 교통카드 주의</h3>
-          <div style="font-size:13px;color:var(--text-sub);line-height:1.6;">
-            • 모바일 Suica는 아이폰 전용 → 갤럭시는 <b>하네다 T3 개찰구 앞 실물 IC카드 구매</b>(첫 충전 ¥3,000)<br/>
-            • 충전은 역 발매기 현금 충전 권장
-          </div>
-        </div>
-        <div class="section-card" style="margin-top:0;">
-          <h3 class="section-title" style="margin-bottom:8px;">🧾 2026.11~ 신 면세 환급</h3>
-          <div style="font-size:13px;color:var(--text-sub);line-height:1.6;">
-            • 매장에서 세금 포함 결제 + 여권 등록(한 매장 세전 ¥5,000+)<br/>
-            • 출국일 하네다 T3 <b>위탁수하물 부치기 전</b> 세관 단말 여권 터치 필수!
+    <!-- ==================== TAB 4: CHECKLIST ==================== -->
+    <section id="panel-checklist" class="hidden">
+      <div class="matrix-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;font-size:16px;font-weight:800;">✅ 사전 예약 &amp; 1월 준비물 체크리스트</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="chkProgress" class="mono" style="font-weight:800;color:var(--primary);">0 / 18 완료</span>
+            <button type="button" data-action="reset-chk" class="small-btn">초기화</button>
           </div>
         </div>
       </div>
 
-      <div class="section-card">
-        <h3 class="section-title" style="margin-bottom:10px;">🚇 교통패스 손익 판정</h3>
-        <div class="clean-table-wrap">
-          <table class="clean-table">
-            <thead><tr><th>패스 / 카드</th><th>가격</th><th>이번 일정 기준</th><th>판정</th></tr></thead>
-            <tbody id="passBody"></tbody>
-          </table>
+      <div class="two-col">
+        <div class="matrix-card" style="margin-top:0;">
+          <h3 style="margin:0 0 8px;font-size:14.5px;font-weight:800;">🚨 출발 전 예약·확인 (9개)</h3>
+          <div id="chkPreList"></div>
         </div>
-      </div>
-
-      <div class="section-card">
-        <div class="section-head">
-          <h3 class="section-title">📍 구글맵 일본어 검색어 북마크 (24곳)</h3>
-          <input id="mapFilter" oninput="renderMaps()" type="search" placeholder="가게·지역 검색..." style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-sub);font-size:12.5px;width:170px;" />
-        </div>
-        <div id="mapGrid" class="grid-2"></div>
-      </div>
-
-      <div class="warn-banner" style="margin-top:14px;">
-        ⚠️ <span id="warnText"></span>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: CHECKLIST ==================== -->
-    <section id="view-check" class="hidden">
-      <div class="section-card">
-        <div class="section-head" style="margin-bottom:4px;">
-          <h2 class="section-title">✅ 예약 &amp; 준비물 체크리스트</h2>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span id="chkStatus" class="mono" style="font-size:13px;font-weight:700;color:var(--brand);">0 / 18 완료</span>
-            <button onclick="resetChks()" class="mini-btn">초기화</button>
-          </div>
-        </div>
-        <div class="progress-bar"><div id="chkFill" class="progress-fill" style="width:0%;"></div></div>
-      </div>
-
-      <div class="grid-2" style="margin-top:14px;">
-        <div class="section-card" style="margin-top:0;">
-          <h3 class="section-title" style="margin-bottom:8px;">🚨 출발 전 필수 예약·확인 (9개)</h3>
-          <div id="chkPre"></div>
-        </div>
-        <div class="section-card" style="margin-top:0;">
-          <h3 class="section-title" style="margin-bottom:8px;">🧳 1월 방한·실전 준비물 (9개)</h3>
-          <div id="chkPack"></div>
+        <div class="matrix-card" style="margin-top:0;">
+          <h3 style="margin:0 0 8px;font-size:14.5px;font-weight:800;">🧳 1월 방한·실전 준비물 (9개)</h3>
+          <div id="chkPackList"></div>
         </div>
       </div>
     </section>
 
   </div>
 
-  <script src="./assets/js/data.js"></script>
-  <script src="./assets/js/app.js"></script>
+  <script>
+    (function () {
+      // Safe storage wrapper: NEVER crashes inside sandboxed iframes, data: URLs, or private webviews
+      var memStore = {};
+      function sGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+        }
+      }
+      function sSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          memStore[key] = val;
+        }
+      }
+
+      var PLANS = {
+        A: {
+          title: "1안 — 도쿄 동서 종단 풀코스",
+          matrix: [
+            { day: 1, date: "1/8 (금)", label: "입국·신바시", am: "—", lunch: "15:50 김포 출발", pm: "17:50 하네다 도착", dinner: "20:00 신바시 마코짱", stay: "몬토레 긴자" },
+            { day: 2, date: "1/9 (토)", label: "가마쿠라·고엔지", am: "09:30 에노덴·하치만구", lunch: "11:00 세이니쿠텐 카레", pm: "12:00 대불·슬램덩크·일몰", dinner: "19:30 고엔지 코코치", stay: "몬토레 긴자" },
+            { day: 3, date: "1/10 (일)", label: "아사쿠사·아키바", am: "08:30 팡메종·센소지", lunch: "11:30 우에노·아메요코", pm: "14:00 아키하바라 가챠", dinner: "17:00 규카츠 모토무라", stay: "히즈 긴자(이사)" },
+            { day: 4, date: "1/11 (월)", label: "디즈니씨 종일", am: "08:00 오픈런·소어링", lunch: "11:30 파크 점심", pm: "13:00 판타지 스프링스", dinner: "19:00 하버 야간쇼", stay: "히즈 긴자" },
+            { day: 5, date: "1/12 (화)", label: "쓰키지·시부야·출국", am: "07:05 쓰키지 스시", lunch: "11:00 웨스트·13:30 모헤지", pm: "16:15 시바코엔 일몰", dinner: "20:05 하네다 출국", stay: "22:35 김포 도착" }
+          ],
+          days: [
+            {
+              day: 1, shortDate: "1/8 (금)", shortTopic: "입국 · 신바시", fullDate: "1월 8일 (금요일)",
+              theme: "하네다 저녁 입국 · 몬토레 긴자 체크인 · 신바시 야키톤", pass: "🏨 호텔 몬토레 긴자 (1박)",
+              rows: [
+                { time: "15:50", cat: "stay", tag: "출국", place: "김포공항 국제선 출발 (대한항공 KE2109)", note: "기내에서 Visit Japan Web 입국·세관 QR 캡처 준비" },
+                { time: "17:50", cat: "stay", tag: "입국", place: "하네다공항 터미널 3 도착 · 입국심사·수하물", note: "저녁 한국발 도착편 집중 시간대 (약 40~60분 소요)" },
+                { time: "18:40", cat: "move", tag: "교통카드", place: "실물 IC카드 구매 및 첫 충전 (¥3,000)", route: "T3 도착층 게이큐선 개찰구 앞 발매기·안내소", note: "갤럭시는 실물 카드 필수 구매 / 아이폰은 Welcome Suica Mobile 앱" },
+                { time: "18:50", cat: "move", tag: "공항철도", place: "하네다 T3 → 긴자 직통 이동", route: "게이큐 공항선 → 도에이 아사쿠사선 직통 → 다카라초/히가시긴자 (환승 0회 · 35분 · ¥600)", note: "시나가와·센가쿠지 종착 열차면 센가쿠지 환승 (플랜B: 4인 택시)" },
+                { time: "19:25", cat: "stay", tag: "체크인", place: "호텔 몬토레 긴자 체크인", route: "다카라초역 도보 5분 / 히가시긴자역 도보 10분", note: "커넥팅룸 확인 후 짐만 풀고 바로 출발", map: "ホテルモントレ銀座" },
+                { time: "19:50", cat: "move", tag: "이동", place: "긴자 → 신바시 이동", route: "주오도리 남쪽 도보 15분 또는 긴자선 긴자→신바시 (1정거장, 2분)" },
+                { time: "20:00", cat: "food", tag: "저녁", place: "야키톤 마코짱 본점 (신바시 3초메, ~23:00)", route: "신바시역 가라스모리 출구 도보 3~5분", note: "입장 즉시 노미호다이 가능·시간제한 확인 · 시로·카시라·하츠 모둠 + 하이볼", sub: "플랜 B: ① 타치구이스시 마사(~22:30 서서 먹는 가성비 스시) / ② R/Q(소토칸다, 이번 여행 중 금요일 밤만 영업 · 긴자선 스에히로초 10분)", map: "やきとん まこちゃん 本店 新橋" },
+                { time: "22:00", cat: "stay", tag: "복귀", place: "호텔 복귀 및 취침", route: "도보 15분 또는 긴자선 1정거장", note: "내일 07:40 출발 대비 일찍 휴식" }
+              ]
+            },
+            {
+              day: 2, shortDate: "1/9 (토)", shortTopic: "가마쿠라 · 고엔지", fullDate: "1월 9일 (토요일)",
+              theme: "에노덴 해변 투어 · 슬램덩크 일몰 · 고엔지 야키니쿠", pass: "🎫 오다큐 프리패스 ¥1,640",
+              rows: [
+                { time: "07:40", cat: "move", tag: "출발", place: "호텔 출발 → 신주쿠역 이동", route: "긴자역 도보 4분 → 마루노우치선 신주쿠 (16분 · ¥210)", note: "아침은 편의점에서 가볍게 (11시 오픈런 점심 대비)" },
+                { time: "08:10", cat: "move", tag: "패스·탑승", place: "오다큐 프리패스(¥1,640) 구매 → 08:20 후지사와행 탑승", route: "오다큐 오다와라선 쾌속급행 신주쿠 → 후지사와 (55~60분)", note: "서쪽 출구 발매기 「江の島・鎌倉フリーパス」 선택 (일반 대비 약 ¥650 절약)" },
+                { time: "09:30", cat: "move", tag: "에노덴", place: "에노덴 전 구간 탑승 (바다 조망)", route: "에노덴 후지사와 → 가마쿠라 종점 (34분)", note: "진행방향 오른쪽 창가가 바다! 고시고에~시치리가하마 구간 하이라이트" },
+                { time: "10:05", cat: "spot", tag: "관광", place: "쓰루가오카 하치만구 참배", route: "가마쿠라역 동쪽 출구 → 고마치도리 도보 15분", note: "10시 이후 고마치도리 혼잡 전 신사 먼저 방문 → 10:45 서쪽 출구 이동", map: "鶴岡八幡宮" },
+                { time: "11:00", cat: "food", tag: "점심", place: "가마쿠라 세이니쿠텐 (오나리마치, 11:00~18:00)", route: "가마쿠라역 서쪽 출구 도보 3분", note: "10:50 도착 오픈 줄 서기 · 돈카츠 카레 + 멘치카츠 쉐어", sub: "웨이팅 40분+ 시: 마츠바라안 (유이가하마 수타 소바, 브레이크타임 없음)", map: "鎌倉精肉店" },
+                { time: "12:00", cat: "spot", tag: "관광", place: "고토쿠인(가마쿠라 대불) + 선택: 하세데라", route: "에노덴 가마쿠라 → 하세 (5분) + 도보 7분", note: "대불 ¥300 · 하세데라(¥400)는 바다 전망대 포인트", map: "鎌倉大仏 高徳院" },
+                { time: "13:45", cat: "food", tag: "카페", place: "cafe Umino tonari (이나무라가사키, ~17:00)", route: "에노덴 하세 → 이나무라가사키 (4분) 도보", note: "바다 감성 카페 (토요일 정상 영업)", sub: "만석 시: bills 시치리가하마 (시치리가하마역 도보 2분, 리코타 팬케이크)", map: "cafe Umino tonari 稲村ヶ崎" },
+                { time: "15:00", cat: "spot", tag: "포토", place: "가마쿠라코코마에 건널목 (슬램덩크 오프닝)", route: "에노덴 → 가마쿠라코코마에 (6분)", note: "차도·선로 진입 금지, 인도에서 에노덴 통과 시 연사 촬영", map: "鎌倉高校前駅" },
+                { time: "15:45", cat: "spot", tag: "일몰", place: "시치리가하마 해변 산책 & 16:45 일몰 감상", route: "해안도로 도보 15분 (또는 에노덴 1정거장)", note: "맑은 날 후지산 + 에노시마 실루엣! 일몰 직후 10분 하늘색 베스트", map: "七里ヶ浜海岸" },
+                { time: "17:05", cat: "move", tag: "복귀이동", place: "시치리가하마 → 후지사와(17:35) → 신주쿠(18:40) → 고엔지", route: "에노덴(20분) → 오다큐 쾌속급행 신주쿠(60분) → JR 주오·소부선 노란색 각역정차 고엔지(8분)", note: "⚠️ 토요일 주황색 주오선 쾌속은 고엔지 무정차 통과! 반드시 노란색 열차 탑승" },
+                { time: "18:55", cat: "spot", tag: "가챠", place: "캡슐 락쿄쿠 고엔지점 (10:00~22:00)", route: "고엔지역 북쪽 출구 도보 5분", note: "대형 가챠샵, 동전 교환기 구비 (식후 22시까지 재방문 가능)", map: "カプセル楽局 高円寺店" },
+                { time: "19:30", cat: "food", tag: "저녁", place: "야키니쿠 코코치 혼점 (사전 예약 필수!)", route: "고엔지키타 2초메 도보 5분", note: "예약 시간 엄수 · 1인 ¥8,000~12,000 예상", sub: "예약 실패 시 신주쿠역 하차 플랜 B: ① 타츠키치(오마카세 쿠시카츠) ② 오오야마 모츠나베 신주쿠점 ③ 카츠 푸리포", map: "焼肉 ここち 本店 高円寺" },
+                { time: "21:30", cat: "stay", tag: "복귀", place: "호텔 복귀 및 체크아웃 짐 정리", route: "노란색 각역정차 신주쿠(8분) → 마루노우치선 긴자(16분) → 도보 4분", note: "내일 오전 숙소 이사 대비 짐 미리 정리" }
+              ]
+            },
+            {
+              day: 3, shortDate: "1/10 (일)", shortTopic: "이사 · 아키하바라", fullDate: "1월 10일 (일요일 · 숙소 이동일)",
+              theme: "팡메종 소금빵 · 히즈 호텔 짐 보관 · 아사쿠사 · 우에노 · 아키하바라 규카츠", pass: "🏨 히즈 호텔 긴자로 이사",
+              rows: [
+                { time: "08:30", cat: "food", tag: "아침", place: "팡 메종 긴자점 소금빵 구매 (08:30 오픈)", route: "몬토레 긴자 도보 3분", note: "객실 아침 식사 + 내일 디즈니 아침용 1인 1~2개 추가 포장!", map: "Pain Maison 銀座" },
+                { time: "09:00", cat: "stay", tag: "숙소이사", place: "몬토레 체크아웃 → 히즈 호텔 긴자에 짐 보관", route: "캐리어 끌고 도보 10분 (긴자 2초메 → 신토미 1초메)", note: "프런트 짐 보관 후 출발 (정식 체크인은 16:00 이후)", map: "HIZ HOTEL Ginza" },
+                { time: "09:20", cat: "move", tag: "전철", place: "다카라초역 → 아사쿠사 이동", route: "다카라초역(270m) → 도에이 아사쿠사선 아사쿠사 (환승 0회 · 12분 · ¥220)" },
+                { time: "09:35", cat: "spot", tag: "관광", place: "가미나리몬 · 나카미세도리 · 센소지 & 10:30 간식", route: "아사쿠사역 A4 출구 도보 2분", note: "10시 혼잡 전 가미나리몬 정면 사진 · 오미쿠지 ¥100 · 멘치카츠·멜론빵·기비단고 쉐어", map: "浅草寺 雷門" },
+                { time: "11:15", cat: "spot", tag: "산책", place: "우에노 공원 (시노바즈 연못 · 벤텐도 · 도쇼구)", route: "긴자선 아사쿠사 → 우에노 (5분 · ¥180)", note: "벤텐도 수면 반사 포토스팟" },
+                { time: "12:30", cat: "food", tag: "점심겸", place: "아메요코 시장 길거리 음식", route: "우에노 공원 남쪽 도보 5분", note: "꼬치 · 과일꼬치 · 타코야키로 가볍게 점심", map: "アメ横商店街" },
+                { time: "13:30", cat: "move", tag: "도보", place: "우에노 → 아키하바라 이동", route: "주오도리 도보 15분 (2k540 고가 아래 공방거리 경유)" },
+                { time: "14:00", cat: "spot", tag: "가챠·쇼핑", place: "아키하바라 일요일 보행자천국 & 가챠 투어 (~17:00)", route: "전기가 출구 일대", note: "가챠폰 회관 → 반다이 오피셜숍 → 라디오회관 → 슈퍼 포테이토 → 애니메이트 → GiGO", map: "秋葉原ガチャポン会館" },
+                { time: "17:00", cat: "food", tag: "저녁", place: "규카츠 모토무라 아키하바라점 (B1, ~22:00)", route: "전기가 출구 도보 3분", note: "17시 피크 직전이라 대기 짧음 · 규카츠 1.5장 정식 개인 화로 구이", map: "牛かつ もと村 秋葉原店" },
+                { time: "18:15", cat: "food", tag: "빵포장", place: "긴자 이동 → 18:40 긴자 기무라야 (~20:00)", route: "히비야선 아키하바라 → 긴자 (환승 0회 · 15분) A9 출구", note: "원조 사쿠라 단팥빵 구매 (내일 디즈니 아침용)", map: "銀座木村家" },
+                { time: "19:10", cat: "stay", tag: "체크인", place: "히즈 호텔 긴자 체크인 & 세탁기 빨래", route: "긴자 4초메 → 도보 12분", note: "내일 06:45 기상(디즈니 오픈런) 대비 일찍 취침" }
+              ]
+            },
+            {
+              day: 4, shortDate: "1/11 (월)", shortTopic: "디즈니씨 종일", fullDate: "1월 11일 (월요일 · 성인의 날 공휴일)",
+              theme: "도쿄 디즈니씨 오픈런 ~ 폐장 풀타임 공략", pass: "🎟️ 1-Day ¥9,900 + 유료 DPA",
+              rows: [
+                { time: "06:45", cat: "food", tag: "기상·아침", place: "기상 & 숙소 주방 아침 식사", note: "어제 산 기무라야 단팥빵 + 팡메종 소금빵 + 커피 · 핫팩·보조배터리 2개 챙기기" },
+                { time: "07:15", cat: "move", tag: "출발", place: "히즈 호텔 → 마이하마(07:40) → 디즈니씨 게이트(07:45)", route: "핫초보리역 도보 7분 → JR 게이요선 마이하마(14분 · ¥230) → 모노레일(10분)", note: "게이트 대기 중 공식 앱 로그인 · 티켓 연동 · 4명 그룹 확인", map: "東京ディズニーシー" },
+                { time: "입장직후", cat: "spot", tag: "필수앱", place: "공식 앱 패스 3종 작업", note: "① 프로즌 저니 유료 DPA 즉시 결제(최우선 매진) ② 라푼젤/피터팬 무료 스탠바이 패스 ③ 다음 DPA 알람!" },
+                { time: "09:00", cat: "spot", tag: "오픈런", place: "소어링: 판타스틱 플라이트 스탠바이 탑승", route: "메디테레니안 하버 도보 5분", note: "공휴일엔 오전에만 대기 단축 가능" },
+                { time: "10:15", cat: "spot", tag: "어트랙션", place: "2번째 DPA 결제 & 센터 오브 디 어스 / 인디아나 존스", route: "미스테리어스 아일랜드 · 로스트 리버 델타", note: "DPA 우선순위: 토이스토리 마니아 > 타워 오브 테러 > 센터 오브 디 어스" },
+                { time: "11:30", cat: "food", tag: "점심", place: "파크 내 조기 점심 (모바일 오더) + 교자 도그", note: "12~13시 점심 피크 전 착석해 대기 절약" },
+                { time: "13:00", cat: "spot", tag: "판타지", place: "판타지 스프링스 입장 (13:00~17:00 지정 시간 엄수)", note: "남는 시간 추위 대피는 머메이드 라군 · 아라비안 코스트 실내 활용" },
+                { time: "16:45", cat: "spot", tag: "포토", place: "메디테레니안 하버 매직아워 포토타임", note: "화산 + 호텔 미라코스타 + 수면 반사 인생샷" },
+                { time: "17:30", cat: "food", tag: "저녁·쇼핑", place: "파크 내 저녁 식사 & 기념품 선구매", note: "기념품은 미리 사서 코인로커 보관 (폐장 직전 샵 혼잡 회피)" },
+                { time: "19:00", cat: "spot", tag: "야간쇼", place: "메디테레니안 하버 야간 쇼", note: "당일 앱 공연 시각 확인 후 30분 전 자리 선점" },
+                { time: "21:00", cat: "move", tag: "복귀", place: "폐장 → 히즈 호텔 복귀 (20:40 조기 퇴장 추천)", route: "모노레일 → JR 게이요선 마이하마 → 핫초보리 → 도보 7분 (총 40분)", note: "내일 출국 대비 짐 정리" }
+              ]
+            },
+            {
+              day: 5, shortDate: "1/12 (화)", shortTopic: "쓰키지·시부야·출국", fullDate: "1월 12일 (화요일 · 출국일)",
+              theme: "쓰키지 스시 · 아오야마 핫케이크 · 시부야 몬자 · 도쿄타워 일몰 후 하네다", pass: "✈️ KE2110 20:05 출국",
+              rows: [
+                { time: "06:50", cat: "food", tag: "아침", place: "쓰키지 장외시장 — 이타도리 별관 (07:05 입장)", route: "히즈 호텔 도보 12분 (화요일 정상 영업!)", note: "성게·연어알 카이센동 + 계란말이 꼬치 → 08:30 숙소 복귀·면세품 기내가방 분리", sub: "플랜 B: 스시잔마이 본점 (24시간 영업)", map: "すしざんまい 本店" },
+                { time: "10:00", cat: "stay", tag: "체크아웃", place: "히즈 호텔 체크아웃 & 프런트 짐 보관", route: "15:40 수령 예정 전달 → 교바시역 도보 8분 → 긴자선 아오야마잇초메 (15분)" },
+                { time: "10:40", cat: "food", tag: "브런치", place: "긴자 웨스트 아오야마가든 (11:00 오픈 대기)", route: "아오야마잇초메역 도보 5분", note: "수플레 핫케이크 + 선물용 쿠키 구매 (이름만 긴자, 위치는 아오야마!)", map: "銀座ウエスト 青山ガーデン" },
+                { time: "12:00", cat: "spot", tag: "쇼핑", place: "오모테산도(키디랜드) → 12:30 하라주쿠 다케시타도리", route: "긴자선 오모테산도(2정거장) → 도보 → 13:20 JR 하라주쿠→시부야(2분)", note: "캐릭터·가챠샵 & 포토부스" },
+                { time: "13:30", cat: "food", tag: "점심", place: "모헤지 시부야 스크램블 스퀘어점 (12층)", route: "시부야역 직결", note: "1안 유일 몬자야키! 첫 판 직원 시연 요청, 명란 모치 치즈 추천", sub: "대기 길 때: 상등카레 시부야 본점 (돈카츠 카레)", map: "もへじ 渋谷スクランブルスクエア" },
+                { time: "14:40", cat: "spot", tag: "포토·쇼핑", place: "시부야 스크램블 교차로 & 파르코 6층 (20분)", note: "닌텐도 도쿄 · 포켓몬센터 · 캡콤스토어 핵심 구경" },
+                { time: "15:05", cat: "move", tag: "짐이동", place: "숙소 짐 수령(15:40) → 하마마쓰초역 대형 코인로커", route: "긴자선 시부야→교바시(22분)+도보 8분 → 다카라초역 아사쿠사선 다이몬(6분, 하마마쓰초 연결)", note: "⚠️ 대형 코인로커 4개 자리 없으면 시바코엔 생략 후 공항 직행!" },
+                { time: "16:15", cat: "spot", tag: "일몰", place: "조조지 · 시바공원 4호지 도쿄타워 일몰 & 점등(16:45)", route: "하마마쓰초·다이몬 도보 6~10분", note: "본당+도쿄타워 앵글 촬영 후 17:00 즉시 하마마쓰초 복귀!", map: "増上寺 芝公園4号地" },
+                { time: "17:15", cat: "move", tag: "공항이동", place: "하마마쓰초 → 17:35 하네다공항 제3터미널 도착", route: "도쿄 모노레일 하마마쓰초 → 하네다 T3 (15분 · ¥500대)" },
+                { time: "17:35", cat: "stay", tag: "면세·출국", place: "세관 단말 면세 환급 → 체크인 → 20:05 KE2110 출국", note: "⚠️ 2026.11 개정: 반드시 위탁수하물 맡기기 전 여권 터치 환급! → 22:35 김포 도착" }
+              ]
+            }
+          ]
+        },
+
+        B: {
+          title: "2안 — 동쪽·도심 여유 집중 코스",
+          matrix: [
+            { day: 1, date: "1/8 (금)", label: "입국·긴자", am: "—", lunch: "15:50 김포 출발", pm: "17:50 하네다 도착", dinner: "19:50 오오야마 모츠나베", stay: "몬토레 긴자" },
+            { day: 2, date: "1/9 (토)", label: "도심맛집·디즈니", am: "08:00 오무스비·09:45 츠지한", lunch: "11:20 빵·13:15 하브스", pm: "15:00 디즈니 After 3", dinner: "19:00 파크 저녁·야간쇼", stay: "몬토레 긴자" },
+            { day: 3, date: "1/10 (일)", label: "가마쿠라·신바시", am: "08:10 JR 직통 가마쿠라", lunch: "10:50 세이니쿠텐 카레", pm: "15:00 슬램덩크·해변 일몰", dinner: "18:40 마코짱·20:45 다나카", stay: "히즈 긴자(이사)" },
+            { day: 4, date: "1/11 (월)", label: "아키바·쓰키시마", am: "08:40 아사쿠사·우에노", lunch: "13:45 규카츠 모토무라", pm: "14:45 아키하바라 가챠", dinner: "18:15 쓰키시마 몬자", stay: "히즈 긴자" },
+            { day: 5, date: "1/12 (화)", label: "쓰키지·시부야·출국", am: "07:45 쓰키지 스시", lunch: "11:00 웨스트·13:30 상등카레", pm: "16:15 시바코엔 일몰", dinner: "20:05 하네다 출국", stay: "22:35 김포 도착" }
+          ],
+          days: [
+            {
+              day: 1, shortDate: "1/8 (금)", shortTopic: "입국 · 모츠나베", fullDate: "1월 8일 (금요일)",
+              theme: "하네다 입국 · 몬토레 긴자 체크인 · 숙소 도보 8분 모츠나베", pass: "🏨 호텔 몬토레 긴자 (1박)",
+              rows: [
+                { time: "15:50", cat: "stay", tag: "출국·입국", place: "김포 출발(KE2109) → 17:50 하네다 T3 도착", note: "입국 후 18:40 게이큐 개찰구 앞 실물 IC카드 구매(첫 충전 ¥3,000)" },
+                { time: "18:50", cat: "move", tag: "공항철도", place: "하네다 T3 → 19:25 호텔 몬토레 긴자 체크인", route: "게이큐·아사쿠사선 직통 → 다카라초/히가시긴자 (35분 · ¥600)", map: "ホテルモントレ銀座" },
+                { time: "19:50", cat: "food", tag: "저녁", place: "하카타 모츠나베 오오야마 긴자점 (긴자 5초메 9층)", route: "호텔에서 도보 8분", note: "미소 or 간장 모츠나베 + 곱창 추가 + 시메 짬뽕면 (사전 예약 권장)", sub: "플랜 B: 츠지타 긴자(~22:00 진한 츠케멘)", map: "博多もつ鍋 おおやま 銀座" },
+                { time: "21:30", cat: "stay", tag: "선택/휴식", place: "(선택 2차) R/Q 소토칸다 또는 22:00 호텔 휴식", route: "긴자선 스에히로초 10분 (금요일 밤만 영업)", note: "피곤하면 생략하고 바로 호텔 휴식 (내일 08:00 시작)" }
+              ]
+            },
+            {
+              day: 2, shortDate: "1/9 (토)", shortTopic: "맛집 · 디즈니 15시", fullDate: "1월 9일 (토요일)",
+              theme: "오전 니혼바시·긴자 맛집 풀코스 + 15시 디즈니씨 After 3 야경", pass: "🎟️ After 3 ¥7,900",
+              hasOpt2: true,
+              rowsA: [
+                { time: "08:00", cat: "food", tag: "아침", place: "오무스비 요코초 히가시긴자점 (08:00~15:30)", route: "호텔 도보 10분", note: "10시 츠지한을 위해 주먹밥 1인 1개 가볍게" },
+                { time: "09:45", cat: "food", tag: "브런치", place: "츠지한 니혼바시 본점 (10:00 오픈)", route: "도보 15분 또는 아사쿠사선 니혼바시역 도보 3분", note: "오픈 15분 전 대기 · 제타쿠동 '다케' 이상 + 마지막 도미 육수 오차즈케", sub: "대기 60분+ 시: 히츠마부시 나고야 빈쵸 긴자점 (11:00 오픈, 장어덮밥)", map: "日本橋海鮮丼 つじ半 本店" },
+                { time: "11:20", cat: "food", tag: "빵포장", place: "팡 메종 긴자점(소금빵) → 긴자 기무라야(단팥빵)", route: "니혼바시 → 긴자 주오도리 도보 15분", note: "내일 아침 가마쿠라행 JR 기차 안에서 먹을 빵 미리 포장!", map: "Pain Maison 銀座" },
+                { time: "11:45", cat: "spot", tag: "쇼핑", place: "긴자 핵심 쇼핑 타임", note: "이토야(문구) · 유니클로 긴자 · 긴자식스 옥상정원 · 무인양품 (면세는 한 매장에 몰아서)" },
+                { time: "13:15", cat: "food", tag: "디저트", place: "하브스 루미네 유라쿠초점 (루미네1 2층)", route: "긴자 → 유라쿠초 도보 7분", note: "시그니처 밀크레이프 + 홍차 (선발대 1명 먼저 줄 서기 권장)", map: "HARBS ルミネ有楽町店" },
+                { time: "14:10", cat: "move", tag: "이동", place: "유라쿠초 → 도쿄역 게이요선 홈 → 14:45 마이하마", route: "도쿄 국제포럼 방향 지하 도보 9분 → JR 게이요선 마이하마 (15분 · ¥230)" },
+                { time: "15:00", cat: "spot", tag: "디즈니", place: "디즈니씨 After 3 입장 & 앱 패스 확인", note: "잔여 유료 DPA 즉시 결제(소어링 > 토이스토리 > 타워 오브 테러)", map: "東京ディズニーシー" },
+                { time: "16:45", cat: "spot", tag: "야경·쇼", place: "하버 매직아워 → 17:30 파크 저녁 → 19:00 야간 쇼", note: "기념품 코인로커 보관 · 21:00 폐장 후 마이하마→도쿄역(15분)→도보 12분 복귀" }
+              ],
+              rowsB: [
+                { time: "06:40", cat: "move", tag: "오픈런", place: "[옵션 B] 기상 · 07:10 출발 → 08:00 디즈니씨 오픈런", route: "도쿄역 게이요선 도보 12분 → 마이하마 → 모노레일 (40분)", note: "프로즌 저니 DPA 최우선 확보용 (1-Day ¥10,900 티켓 사용)", map: "東京ディズニーシー" },
+                { time: "09:00", cat: "spot", tag: "파크공략", place: "[옵션 B] 소어링 · DPA 2~3개 · 판타지 스프링스 (~15:00)", note: "15:30 조기 퇴장 후 호텔 복귀·휴식 (어트랙션 6~8개 탑승)" },
+                { time: "17:30", cat: "food", tag: "저녁", place: "[옵션 B] 히츠마부시 나고야 빈쵸 긴자점", route: "호텔 옆 마로니에게이트 12층 (도보 3분)", note: "장어덮밥 저녁 (※ 츠지한·하브스는 Day 3 저녁 Sub로 이동, 빵은 15:30 귀가 길 구매)", map: "ひつまぶし名古屋備長 銀座店" }
+              ]
+            },
+            {
+              day: 3, shortDate: "1/10 (일)", shortTopic: "이사 · 가마쿠라", fullDate: "1월 10일 (일요일 · 숙소 이동일)",
+              theme: "히즈 호텔 짐 보관 · JR 직통 가마쿠라 해변 · 신바시 노미호다이 & 쿠시카츠", pass: "🎫 JR 직통 + 노리오리쿤 ¥800",
+              rows: [
+                { time: "07:30", cat: "stay", tag: "숙소이사", place: "몬토레 체크아웃 → 히즈 호텔 프런트 짐 보관", route: "캐리어 끌고 도보 10분", map: "HIZ HOTEL Ginza" },
+                { time: "07:50", cat: "move", tag: "JR직통", place: "신바시 이동 → 08:10 JR 요코스카선 가마쿠라행 탑승", route: "다카라초역 아사쿠사선 신바시(5분) → JR 요코스카선 가마쿠라 (환승 0회 · 55분)", note: "어제 사둔 소금빵·단팥빵으로 기차 안 아침 식사" },
+                { time: "09:10", cat: "spot", tag: "관광", place: "쓰루가오카 하치만구 · 10:00 고마치도리", route: "가마쿠라역 동쪽 출구 도보 10분", note: "10:45 서쪽 출구 이동 후 에노덴 1일권 「노리오리쿤(¥800)」 구매", map: "鶴岡八幡宮" },
+                { time: "10:50", cat: "food", tag: "점심", place: "가마쿠라 세이니쿠텐 (11:00 오픈 줄서기)", route: "서쪽 출구 도보 3분", note: "돈카츠 카레 + 멘치카츠 쉐어", sub: "대안: 마츠바라안 (유이가하마 수타 소바)", map: "鎌倉精肉店" },
+                { time: "11:50", cat: "spot", tag: "관광", place: "가마쿠라 대불 (¥300) + 선택: 하세데라", route: "에노덴 가마쿠라 → 하세 (5분) + 도보 7분", map: "鎌倉大仏 高徳院" },
+                { time: "13:30", cat: "food", tag: "카페", place: "cafe Umino tonari (일요일 정상 영업)", route: "에노덴 하세 → 이나무라가사키 (4분)", sub: "만석 시: bills 시치리가하마", map: "cafe Umino tonari 稲村ヶ崎" },
+                { time: "15:00", cat: "spot", tag: "일몰", place: "슬램덩크 건널목 → 15:45 시치리가하마 해변 & 16:45 일몰", route: "에노덴 가마쿠라코코마에 → 해안도로 도보 15분", map: "鎌倉高校前駅" },
+                { time: "17:05", cat: "move", tag: "복귀", place: "가마쿠라역(17:35) → 신바시 직통 복귀", route: "에노덴(18분) → JR 요코스카선 신바시 (환승 0회 · 55분 낮잠 타임)" },
+                { time: "18:40", cat: "food", tag: "저녁1차", place: "야키톤 마코짱 본점 (신바시)", route: "가라스모리 출구 도보 3~5분", note: "노미호다이 확인 후 야키톤 모둠 + 하이볼 (일요일 영업 전날 재확인)", sub: "대안: 신바시 스시마사 또는 빈쵸 긴자점(19:15 전 입장)", map: "やきとん まこちゃん 本店 新橋" },
+                { time: "20:45", cat: "food", tag: "야식2차", place: "꼬치카츠 다나카 히가시긴자점 → 21:45 히즈 체크인", route: "아사쿠사선 1정거장(또는 도보 12분) → 숙소 도보 10분", note: "쿠시카츠 5~6종 + 하이볼 · 체크인 후 세탁기 빨래", map: "串カツ田中 東銀座店" }
+              ]
+            },
+            {
+              day: 4, shortDate: "1/11 (월)", shortTopic: "아키바 · 쓰키시마", fullDate: "1월 11일 (월요일 · 성인의 날)",
+              theme: "아침 센소지 · 아키하바라 규카츠 & 가챠 · 쓰키시마 몬자 본고장", pass: "🏙️ 도심 동부 미식 코스",
+              rows: [
+                { time: "08:20", cat: "spot", tag: "관광", place: "아사쿠사 가미나리몬 · 센소지(08:40) & 10:00 간식", route: "다카라초역 → 아사쿠사선 직통 (12분 · ¥220)", note: "공휴일 혼잡 전 9시 무인 사진 확보 · 멜론빵·멘치카츠 쉐어", map: "浅草寺 雷門" },
+                { time: "10:45", cat: "spot", tag: "산책", place: "우에노 공원 & 아메요코 시장", route: "긴자선 우에노 (5분 · ¥180)", note: "점심 규카츠를 위해 아메요코는 과일 꼬치 정도만" },
+                { time: "12:30", cat: "spot", tag: "가챠1부", place: "아키하바라 이동 & 가챠·쇼핑 1부", route: "JR 오카치마치 → 아키하바라 (1정거장)", note: "가챠폰 회관 · 반다이 오피셜숍 · 라디오회관", map: "秋葉原ガチャポン会館" },
+                { time: "13:45", cat: "food", tag: "점심", place: "규카츠 모토무라 아키하바라점 (브레이크타임 없음)", route: "전기가 출구 도보 3분", note: "점심 피크 피해 입장 (대기 길면 쇼핑 2부 후 15시 식사)", map: "牛かつ もと村 秋葉原店" },
+                { time: "14:45", cat: "spot", tag: "가챠2부", place: "아키하바라 가챠·쇼핑 2부 (~17:30)", note: "슈퍼 포테이토 · 애니메이트 · GiGO 크레인게임" },
+                { time: "17:40", cat: "food", tag: "저녁", place: "쓰키시마 몬자 스트리트 (18:15 착석)", route: "신오카치마치역 오에도선 쓰키시마(30분) 또는 4인 택시(15분, 인당 ¥500)", note: "명란 모치 치즈 + 해산물 몬자 2판 + 오코노미야키 1판 (첫 판 직원 시연)", map: "月島もんじゃストリート" },
+                { time: "20:00", cat: "stay", tag: "야경·복귀", place: "스미다강 야경 산책 → 20:30 히즈 호텔 복귀", route: "유라쿠초선 쓰키시마 → 신토미초 (1정거장, 2분!) + 도보 5분", note: "초고속 복귀 후 출국 짐 & 면세 영수증 정리" }
+              ]
+            },
+            {
+              day: 5, shortDate: "1/12 (화)", shortTopic: "쓰키지·시부야·출국", fullDate: "1월 12일 (화요일 · 출국일)",
+              theme: "쓰키지 스시 · 아오야마 핫케이크 · 시부야 카레 · 도쿄타워 일몰 후 출국", pass: "✈️ KE2110 20:05 출국",
+              rows: [
+                { time: "07:30", cat: "food", tag: "아침", place: "쓰키지 장외시장 — 이타도리 별관 (07:45)", route: "히즈 호텔 도보 12분 (화요일 정상 영업)", note: "카이센동 + 계란말이 꼬치 → 09:00 복귀, 10:00 체크아웃 & 짐 보관(15:40 수령)", sub: "대안: 스시잔마이 본점 (24시간)", map: "すしざんまい 本店" },
+                { time: "10:10", cat: "food", tag: "브런치", place: "긴자 웨스트 아오야마가든 (10:40 대기 → 11:00 오픈)", route: "교바시역 도보 8분 → 긴자선 아오야마잇초메 (15분)", note: "수플레 핫케이크 + 선물용 쿠키", map: "銀座ウエスト 青山ガーデン" },
+                { time: "12:00", cat: "spot", tag: "쇼핑", place: "오모테산도 키디랜드 → 하라주쿠 다케시타도리", route: "긴자선 오모테산도 → 도보 → 13:20 JR 하라주쿠→시부야 (2분)" },
+                { time: "13:30", cat: "food", tag: "점심", place: "상등카레(조토카레) 시부야 본점", route: "시부야역 도보 7분", note: "돈카츠 카레 + 날계란 토핑 (어제 몬자를 먹었으므로 카레 배치)", sub: "대안: 시부야 요코초 (미야시타 파크 1층)", map: "上等カレー 渋谷本店" },
+                { time: "14:15", cat: "spot", tag: "포토·쇼핑", place: "시부야 스크램블 교차로 & 파르코 6층", note: "닌텐도 도쿄 · 포켓몬센터 · 캡콤스토어" },
+                { time: "15:05", cat: "move", tag: "짐이동", place: "숙소 짐 수령(15:40) → 하마마쓰초 대형 코인로커", route: "긴자선 교바시(22분) → 다카라초역 아사쿠사선 다이몬(6분)", note: "코인로커 4개 부족 시 시바코엔 생략 후 공항 직행" },
+                { time: "16:15", cat: "spot", tag: "일몰", place: "조조지 · 시바공원 4호지 도쿄타워 일몰 & 점등(16:45)", route: "도보 6~10분 (17:00 하마마쓰초 복귀)", map: "増上寺 芝公園4号地" },
+                { time: "17:15", cat: "stay", tag: "면세·출국", place: "하네다 T3 도착(17:35) → 면세 환급 → 20:05 KE2110", route: "도쿄 모노레일 하마마쓰초 → 하네다 T3 (15분 · ¥500대)", note: "⚠️ 위탁수하물 부치기 전 세관 단말 여권 터치 환급! → 22:35 김포 도착" }
+              ]
+            }
+          ]
+        }
+      };
+
+      var BUDGETS = {
+        A: [
+          { l: "Day 1 식비", d: "신바시 마코짱 노미호다이", min: 4500, max: 5500 },
+          { l: "Day 2 식비", d: "세이니쿠텐·카페·코코치(¥8,000~12,000)", min: 11400, max: 15400 },
+          { l: "Day 3 식비", d: "빵·아사쿠사·아메요코·규카츠", min: 5800, max: 5800 },
+          { l: "Day 4 식비", d: "디즈니씨 파크 식사·간식", min: 4000, max: 5500 },
+          { l: "Day 5 식비", d: "쓰키지·긴자웨스트·모헤지·공항", min: 8800, max: 11300 },
+          { l: "디즈니 티켓", d: "1-Day ¥9,900 + DPA 2~3회", min: 13900, max: 16400 },
+          { l: "교통·로커·입장", d: "오다큐 프리패스·지하철·모노레일·대불", min: 7400, max: 7400 }
+        ],
+        B: [
+          { l: "Day 1 식비", d: "오오야마 모츠나베 긴자점", min: 3500, max: 4500 },
+          { l: "Day 2 식비", d: "오무스비·츠지한·빵·하브스·디즈니 저녁", min: 7900, max: 10400 },
+          { l: "Day 3 식비", d: "세이니쿠텐·카페·마코짱·꼬치카츠 다나카", min: 10000, max: 12000 },
+          { l: "Day 4 식비", d: "간식·규카츠 모토무라·쓰키시마 몬자", min: 6800, max: 7800 },
+          { l: "Day 5 식비", d: "쓰키지 스시·긴자웨스트·상등카레·공항", min: 7500, max: 9000 },
+          { l: "디즈니 티켓", d: "After 3 ¥7,900 + DPA 1~2회", min: 9900, max: 11900 },
+          { l: "교통·로커·입장", d: "JR가마쿠라·노리오리쿤·지하철·모노레일", min: 8200, max: 8200 }
+        ]
+      };
+
+      var MAPS = [
+        { kr: "호텔 몬토레 긴자", jp: "ホテルモントレ銀座", tag: "숙소1" },
+        { kr: "히즈 호텔 긴자", jp: "HIZ HOTEL Ginza", tag: "숙소2" },
+        { kr: "야키톤 마코짱 본점", jp: "やきとん まこちゃん 本店 新橋", tag: "신바시" },
+        { kr: "하카타 모츠나베 오오야마 긴자점", jp: "博多もつ鍋 おおやま 銀座", tag: "긴자" },
+        { kr: "츠지타 긴자", jp: "つじ田 銀座", tag: "긴자" },
+        { kr: "팡 메종 긴자점", jp: "Pain Maison 銀座", tag: "소금빵" },
+        { kr: "긴자 기무라야", jp: "銀座木村家", tag: "단팥빵" },
+        { kr: "츠지한 니혼바시 본점", jp: "日本橋海鮮丼 つじ半 本店", tag: "카이센동" },
+        { kr: "하브스 루미네 유라쿠초점", jp: "HARBS ルミネ有楽町店", tag: "케이크" },
+        { kr: "히츠마부시 나고야 빈쵸 긴자점", jp: "ひつまぶし名古屋備長 銀座店", tag: "장어덮밥" },
+        { kr: "꼬치카츠 다나카 히가시긴자점", jp: "串カツ田中 東銀座店", tag: "쿠시카츠" },
+        { kr: "가마쿠라 세이니쿠텐", jp: "鎌倉精肉店", tag: "가마쿠라" },
+        { kr: "마츠바라안 유이가하마", jp: "松原庵 由比ガ浜", tag: "가마쿠라" },
+        { kr: "cafe Umino tonari", jp: "cafe Umino tonari 稲村ヶ崎", tag: "가마쿠라" },
+        { kr: "bills 시치리가하마", jp: "bills 七里ヶ浜", tag: "가마쿠라" },
+        { kr: "캡슐 락쿄쿠 고엔지점", jp: "カプセル楽局 高円寺店", tag: "고엔지" },
+        { kr: "야키니쿠 코코치 혼점", jp: "焼肉 ここち 本店 高円寺", tag: "고엔지" },
+        { kr: "규카츠 모토무라 아키하바라점", jp: "牛かつ もと村 秋葉原店", tag: "아키바" },
+        { kr: "스시잔마이 본점", jp: "すしざんまい 本店", tag: "쓰키지" },
+        { kr: "긴자 웨스트 아오야마가든", jp: "銀座ウエスト 青山ガーデン", tag: "아오야마" },
+        { kr: "모헤지 시부야 스크램블 스퀘어점", jp: "もへじ 渋谷スクランブルスクエア", tag: "시부야" },
+        { kr: "상등카레 시부야 본점", jp: "上等カレー 渋谷本店", tag: "시부야" },
+        { kr: "쓰키시마 몬자 스트리트", jp: "月島もんじゃストリート", tag: "쓰키시마" },
+        { kr: "조조지 / 시바공원 4호지", jp: "増上寺 芝公園4号地", tag: "도쿄타워" }
+      ];
+
+      var PRE_CHKS = [
+        "디즈니씨 티켓 구매 — 1안: 1/11(월) 1-Day / 2안: 1/9(토) After 3",
+        "도쿄 디즈니 공식 앱 설치 & 일행 4명 그룹 등록",
+        "[1안] 야키니쿠 코코치 혼점 1/9(토) 19:30 예약",
+        "히즈 호텔 메시지 (1/10 오전 짐 보관 · 4인 침구 · 1/12 짐 보관)",
+        "무료취소 기한 체크 (히즈 1/3 00시 전 / 몬토레 1/4 00시 전)",
+        "Visit Japan Web 입국·세관 QR 등록 및 캡처",
+        "교통카드: 갤럭시는 하네다 실물 IC카드 / 아이폰은 Welcome Suica",
+        "Day 5 하마마쓰초 대형 코인로커 4개 동선 공유 (부족 시 공항 직행)",
+        "엔화 현금 1인 ¥15,000~20,000 + 가챠·로커용 100엔 동전"
+      ];
+
+      var PACK_CHKS = [
+        "히트텍 상하의 + 경량패딩 + 목도리·장갑",
+        "핫팩 넉넉히 (또는 현지 편의점 카이로)",
+        "보조배터리 2개 (디즈니 앱 + 구글맵)",
+        "100엔 동전지갑 (가챠·코인로커)",
+        "접이식 에코백 (비닐봉투 유료)",
+        "eSIM / 포켓와이파이 개통",
+        "실물 여권 (면세 결제 & 공항 세관 단말 터치 필수)",
+        "발 편한 운동화 (하루 1.5~2만 보)",
+        "히즈 호텔 세탁기용 세제 소분"
+      ];
+
+      var state = {
+        tab: "timetable",
+        plan: "A",
+        day: 1,
+        opt2: "A",
+        personMult: 1,
+        bookingOpen: false,
+        checks: {}
+      };
+
+      try {
+        state.checks = JSON.parse(sGet("tokyo_v3_checks", "{}") || "{}");
+      } catch (e) {
+        state.checks = {};
+      }
+
+      var initTheme = sGet("tokyo_v3_theme", "light");
+      document.documentElement.setAttribute("data-theme", initTheme);
+      document.getElementById("btnTheme").textContent = initTheme === "dark" ? "☀️" : "🌙";
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(window._toastT);
+        window._toastT = setTimeout(function () { el.classList.add("hidden"); }, 1800);
+      }
+
+      function copyStr(txt) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { showToast("복사됨: " + txt); });
+            return;
+          }
+        } catch (e) {}
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast("복사됨: " + txt);
+      }
+
+      function renderDateCards() {
+        var P = PLANS[state.plan];
+        var html = P.days.map(function (d) {
+          var active = state.day === d.day ? "active" : "";
+          return (
+            '<button type="button" data-action="day" data-day="' + d.day + '" class="date-card ' + active + '">' +
+              '<span class="dc-top">Day ' + d.day + ' · ' + d.shortDate + '</span>' +
+              '<span class="dc-sub">' + d.shortTopic + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        var allActive = state.day === "ALL" ? "active" : "";
+        html += (
+          '<button type="button" data-action="day" data-day="ALL" class="date-card ' + allActive + '">' +
+            '<span class="dc-top">전체 5일 보기</span>' +
+            '<span class="dc-sub">1/8(금) ~ 1/12(화)</span>' +
+          '</button>'
+        );
+        document.getElementById("dateCards").innerHTML = html;
+      }
+
+      function renderSchedule() {
+        renderDateCards();
+        var P = PLANS[state.plan];
+        var targetDays = state.day === "ALL"
+          ? P.days
+          : P.days.filter(function (d) { return d.day === Number(state.day); });
+
+        var out = targetDays.map(function (d) {
+          var rows = d.hasOpt2 ? (state.opt2 === "A" ? d.rowsA : d.rowsB) : d.rows;
+
+          var optBar = "";
+          if (d.hasOpt2) {
+            optBar =
+              '<div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;background:var(--card);">' +
+                '<button type="button" data-action="opt2" data-opt="A" class="small-btn ' + (state.opt2 === "A" ? "active" : "") + '">🏆 옵션 A · 오전 도심맛집 + 15시 디즈니 (추천)</button>' +
+                '<button type="button" data-action="opt2" data-opt="B" class="small-btn ' + (state.opt2 === "B" ? "active" : "") + '">🔁 옵션 B · 오전 디즈니 오픈런 + 저녁 장어덮밥</button>' +
+              '</div>';
+          }
+
+          var trs = rows.map(function (r, idx) {
+            var subId = "sub_" + d.day + "_" + idx;
+            var tagCls = "tag-" + r.cat;
+            return (
+              '<tr class="time-row">' +
+                '<td class="td-time mono">' + r.time + '</td>' +
+                '<td class="td-cat"><span class="tag ' + tagCls + '">' + r.tag + '</span></td>' +
+                '<td class="td-main">' +
+                  '<div class="place-title">' + r.place + '</div>' +
+                  (r.route ? '<div class="place-route">🚇 ' + r.route + '</div>' : '') +
+                  (r.note ? '<div class="place-note">' + r.note + '</div>' : '') +
+                  (r.sub
+                    ? '<button type="button" data-action="toggle-sub" data-target="' + subId + '" class="sub-toggle">＋ 플랜 B / 대안 보기</button>' +
+                      '<div id="' + subId + '" class="sub-content hidden">' + r.sub + '</div>'
+                    : '') +
+                '</td>' +
+                '<td class="td-map">' +
+                  (r.map
+                    ? '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.map) + '" target="_blank" rel="noopener" class="btn-map">📍 지도</a>'
+                    : '') +
+                '</td>' +
+              '</tr>'
+            );
+          }).join("");
+
+          return (
+            '<section class="day-block">' +
+              '<div class="day-block-head">' +
+                '<div class="day-head-title">' +
+                  '<span class="day-badge">Day ' + d.day + '</span>' +
+                  '<span class="day-date">' + d.fullDate + '</span>' +
+                  '<span class="day-theme">— ' + d.theme + '</span>' +
+                '</div>' +
+                '<span class="day-pass">' + d.pass + '</span>' +
+              '</div>' +
+              optBar +
+              '<table class="time-table"><tbody>' + trs + '</tbody></table>' +
+            '</section>'
+          );
+        }).join("");
+
+        document.getElementById("scheduleOutput").innerHTML = out;
+      }
+
+      function renderMatrix() {
+        var P = PLANS[state.plan];
+        document.getElementById("matrixTitle").textContent = "📊 " + P.title + " — 5일 한눈에 요약표";
+
+        document.getElementById("matrixHead").innerHTML =
+          '<tr><th class="row-head">시간대</th>' +
+          P.matrix.map(function (c) {
+            return (
+              '<th data-action="jump-day" data-day="' + c.day + '" style="cursor:pointer;">' +
+                '<div style="color:var(--primary);">Day ' + c.day + ' · ' + c.date + '</div>' +
+                '<div style="font-size:11.5px;color:var(--text-muted);">' + c.label + ' ↗</div>' +
+              '</th>'
+            );
+          }).join("") +
+          '</tr>';
+
+        var slots = [["am", "오전"], ["lunch", "점심"], ["pm", "오후"], ["dinner", "저녁"], ["stay", "숙소"]];
+        document.getElementById("matrixBody").innerHTML = slots.map(function (s) {
+          return (
+            '<tr><td class="row-head">' + s[1] + '</td>' +
+            P.matrix.map(function (c) { return '<td>' + c[s[0]] + '</td>'; }).join("") +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      function fmtMan(yen, fx) {
+        var won = Math.round((yen * (fx / 100)) / 1000) * 1000;
+        return (won / 10000).toFixed(1) + "만";
+      }
+
+      function renderBudget() {
+        var fx = Number(document.getElementById("fxSlider").value) || 850;
+        document.getElementById("fxText").textContent = "100엔 = " + fx + "원";
+        var m = state.personMult;
+        document.getElementById("btnP1").classList.toggle("active", m === 1);
+        document.getElementById("btnP4").classList.toggle("active", m === 4);
+
+        function buildCard(title, rows) {
+          var minSum = 0, maxSum = 0;
+          var trs = rows.map(function (r) {
+            var mn = r.min * m, mx = r.max * m;
+            minSum += mn; maxSum += mx;
+            var w = mn === mx ? fmtMan(mn, fx) : fmtMan(mn, fx) + "~" + fmtMan(mx, fx);
+            return '<tr><td><b>' + r.l + '</b></td><td style="color:var(--text-sub);">' + r.d + '</td><td class="mono" style="text-align:right;font-weight:700;">' + w + '</td></tr>';
+          }).join("");
+          return (
+            '<div class="mini-card">' +
+              '<div style="font-weight:800;font-size:14px;margin-bottom:6px;">' + title + ' (' + (m === 1 ? "1인" : "4인 합계") + ')</div>' +
+              '<table class="grid-table" style="min-width:0;background:var(--card);">' +
+                '<tbody>' + trs +
+                  '<tr style="background:var(--primary-soft);font-weight:800;">' +
+                    '<td colspan="2">현지 합계 (쇼핑 별도)</td>' +
+                    '<td class="mono" style="text-align:right;color:var(--primary);">' + fmtMan(minSum, fx) + '~' + fmtMan(maxSum, fx) + '원</td>' +
+                  '</tr>' +
+                '</tbody>' +
+              '</table>' +
+            '</div>'
+          );
+        }
+
+        document.getElementById("budgetGrid").innerHTML =
+          buildCard("🅰️ 1안 예상 경비", BUDGETS.A) + buildCard("🅱️ 2안 예상 경비", BUDGETS.B);
+      }
+
+      function renderMaps() {
+        var q = (document.getElementById("mapQueryInput").value || "").trim().toLowerCase();
+        var filtered = MAPS.filter(function (m) {
+          return !q || m.kr.toLowerCase().indexOf(q) !== -1 || m.jp.toLowerCase().indexOf(q) !== -1 || m.tag.toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById("mapList").innerHTML = filtered.map(function (m) {
+          return (
+            '<div class="mini-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;">' +
+              '<div style="min-width:0;">' +
+                '<div style="font-weight:800;">' + m.kr + ' <span style="color:var(--text-muted);font-weight:600;">· ' + m.tag + '</span></div>' +
+                '<div class="mono" style="font-size:11.5px;color:var(--text-muted);">' + m.jp + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                '<button type="button" data-action="copy" data-copy="' + m.jp.replace(/"/g, "&quot;") + '" class="small-btn">복사</button>' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.jp) + '" target="_blank" rel="noopener" class="btn-map">지도↗</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderChecklist() {
+        function draw(arr, prefix, elId) {
+          document.getElementById(elId).innerHTML = arr.map(function (txt, idx) {
+            var key = prefix + idx;
+            var done = !!state.checks[key];
+            return (
+              '<label class="chk-item ' + (done ? "done" : "") + '">' +
+                '<input type="checkbox" data-chk="' + key + '" ' + (done ? "checked" : "") + ' />' +
+                '<span>' + txt + '</span>' +
+              '</label>'
+            );
+          }).join("");
+        }
+        draw(PRE_CHKS, "pre_", "chkPreList");
+        draw(PACK_CHKS, "pack_", "chkPackList");
+
+        var total = PRE_CHKS.length + PACK_CHKS.length;
+        var doneCount = 0;
+        Object.keys(state.checks).forEach(function (k) { if (state.checks[k]) doneCount++; });
+        document.getElementById("chkBadge").textContent = doneCount + "/" + total;
+        document.getElementById("chkProgress").textContent = doneCount + " / " + total + " 완료";
+      }
+
+      function updateTabs() {
+        ["timetable", "overview", "compare", "checklist"].forEach(function (t) {
+          document.getElementById("panel-" + t).classList.toggle("hidden", state.tab !== t);
+        });
+        document.querySelectorAll(".menu-tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === state.tab);
+        });
+      }
+
+      function updatePlanBtns() {
+        document.getElementById("btnPlanA").classList.toggle("active", state.plan === "A");
+        document.getElementById("btnPlanB").classList.toggle("active", state.plan === "B");
+      }
+
+      // Single delegated click listener — guaranteed to work in all browsers & iframes
+      document.addEventListener("click", function (e) {
+        var node = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+        var el = node && node.closest ? node.closest("[data-action]") : null;
+        if (!el) return;
+        var act = el.getAttribute("data-action");
+
+        if (act === "plan") {
+          state.plan = el.getAttribute("data-plan");
+          updatePlanBtns();
+          renderSchedule();
+          renderMatrix();
+        } else if (act === "tab") {
+          state.tab = el.getAttribute("data-tab");
+          updateTabs();
+        } else if (act === "day") {
+          var d = el.getAttribute("data-day");
+          state.day = d === "ALL" ? "ALL" : Number(d);
+          renderSchedule();
+        } else if (act === "jump-day") {
+          state.day = Number(el.getAttribute("data-day"));
+          state.tab = "timetable";
+          updateTabs();
+          renderSchedule();
+        } else if (act === "opt2") {
+          state.opt2 = el.getAttribute("data-opt");
+          renderSchedule();
+        } else if (act === "toggle-sub") {
+          var target = document.getElementById(el.getAttribute("data-target"));
+          if (target) {
+            var hidden = target.classList.toggle("hidden");
+            el.textContent = hidden ? "＋ 플랜 B / 대안 보기" : "－ 플랜 B 접기";
+          }
+        } else if (act === "toggle-booking") {
+          state.bookingOpen = !state.bookingOpen;
+          document.getElementById("bookingDrawer").classList.toggle("hidden", !state.bookingOpen);
+          document.getElementById("bookingToggleTxt").textContent = state.bookingOpen ? "접기 ▲" : "예약정보 펼치기 ▼";
+        } else if (act === "theme") {
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          sSet("tokyo_v3_theme", next);
+          document.getElementById("btnTheme").textContent = next === "dark" ? "☀️" : "🌙";
+        } else if (act === "person") {
+          state.personMult = Number(el.getAttribute("data-mult"));
+          renderBudget();
+        } else if (act === "copy") {
+          e.stopPropagation();
+          copyStr(el.getAttribute("data-copy"));
+        } else if (act === "reset-chk") {
+          state.checks = {};
+          sSet("tokyo_v3_checks", "{}");
+          renderChecklist();
+          showToast("체크리스트가 초기화되었습니다.");
+        }
+      });
+
+      document.addEventListener("change", function (e) {
+        var chkKey = e.target.getAttribute && e.target.getAttribute("data-chk");
+        if (chkKey) {
+          state.checks[chkKey] = !!e.target.checked;
+          sSet("tokyo_v3_checks", JSON.stringify(state.checks));
+          renderChecklist();
+        }
+      });
+
+      document.getElementById("fxSlider").addEventListener("input", renderBudget);
+      document.getElementById("mapQueryInput").addEventListener("input", renderMaps);
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+      }
+
+      // Boot immediately
+      updatePlanBtns();
+      updateTabs();
+      renderSchedule();
+      renderMatrix();
+      renderBudget();
+      renderMaps();
+      renderChecklist();
+    })();
+  </script>
 </body>
 </html>

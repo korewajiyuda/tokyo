@@ -15,23 +15,18 @@
 
 ---
 
-## 📁 폴더 구조
+## 📁 폴더 구조 (단일 파일 통합 — 업로드 실수 원천 방지)
 ```text
 tokyo-trip-2027/
-├── index.html               # 메인 웹페이지 (Open Graph 카톡 미리보기 포함)
-├── manifest.webmanifest     # 스마트폰 홈 화면 앱 추가(PWA) 설정
-├── sw.js                    # 비행기·지하철 오프라인 캐시 서비스워커
-├── .nojekyll                # GitHub Pages 정적 서빙 최적화
-├── .gitignore               # macOS .DS_Store 업로드 방지
-├── README.md                # 배포 안내 문서
+├── index.html               # 메인 웹앱 (CSS·데이터·동작 코드 100% 내장 — 이 파일 하나만 올려도 완벽 작동!)
+├── manifest.webmanifest     # 스마트폰 홈 화면 추가(PWA) 설정
+├── sw.js                    # 네트워크 우선 오프라인 캐시 서비스워커
+├── .nojekyll                # GitHub Pages 정적 서빙 설정
+├── .gitignore               # macOS .DS_Store 방지
+├── README.md                # 배포 가이드
 └── assets/
-    ├── css/
-    │   └── styles.css       # 라이트/다크모드 반응형 스타일시트 (외부 CDN 불필요)
-    ├── js/
-    │   ├── data.js          # 여행계획서 1안·2안·예산·체크리스트·구글맵 전체 데이터
-    │   └── app.js           # 탭·필터·검색·환율계산·체크리스트·링크공유 로직
     └── img/
-        └── icon.svg         # 도쿄타워 & 후지산 앱 아이콘
+        └── icon.svg         # 앱 아이콘
 ```
 
 ---
