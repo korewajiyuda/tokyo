@@ -2,464 +2,337 @@
   const DATA = window.TOKYO_TRIP_DATA;
 
   const state = {
-    tab: "itinerary",
+    tab: "schedule",
     plan: "A",
-    day: "ALL",
+    day: 1, // Show Day 1 cleanly by default (or "ALL")
     day2Option: "A",
     personMult: 1,
-    checks: JSON.parse(localStorage.getItem("tokyo_2027_checks_v1") || "{}"),
-    customChecks: JSON.parse(localStorage.getItem("tokyo_2027_custom_checks_v1") || "[]")
+    resOpen: false,
+    checks: JSON.parse(localStorage.getItem("tokyo_2027_checks_v1") || "{}")
   };
 
-  // Load saved theme or OS preference
-  const savedTheme = localStorage.getItem("tokyo_2027_theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", initialTheme);
+  const savedTheme = localStorage.getItem("tokyo_2027_theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
 
-  // Parse URL hash (#plan=B&day=2&tab=budget) for KakaoTalk deep-link sharing
-  function applyHashState() {
-    const hash = window.location.hash.replace(/^#/, "");
-    if (!hash) return;
-    const params = new URLSearchParams(hash);
-    if (params.get("plan") === "A" || params.get("plan") === "B") state.plan = params.get("plan");
-    if (params.get("day")) state.day = params.get("day") === "ALL" ? "ALL" : Number(params.get("day")) || "ALL";
-    if (params.get("opt") === "A" || params.get("opt") === "B") state.day2Option = params.get("opt");
-    const t = params.get("tab");
-    if (["itinerary", "compare", "checklist", "budget", "tips"].includes(t)) state.tab = t;
+  function loadHash() {
+    const h = window.location.hash.replace(/^#/, "");
+    if (!h) return;
+    const p = new URLSearchParams(h);
+    if (p.get("plan") === "A" || p.get("plan") === "B") state.plan = p.get("plan");
+    if (p.get("day")) state.day = p.get("day") === "ALL" ? "ALL" : Number(p.get("day")) || 1;
+    if (p.get("opt") === "A" || p.get("opt") === "B") state.day2Option = p.get("opt");
+    if (["schedule", "compare", "info", "check"].includes(p.get("tab"))) state.tab = p.get("tab");
   }
 
-  function syncHash() {
-    const params = new URLSearchParams();
-    params.set("tab", state.tab);
-    params.set("plan", state.plan);
-    if (state.day !== "ALL") params.set("day", String(state.day));
-    if (state.plan === "B" && state.day2Option === "B") params.set("opt", "B");
-    history.replaceState(null, "", "#" + params.toString());
+  function saveHash() {
+    const p = new URLSearchParams();
+    p.set("plan", state.plan);
+    p.set("day", String(state.day));
+    if (state.tab !== "schedule") p.set("tab", state.tab);
+    if (state.plan === "B" && state.day2Option === "B") p.set("opt", "B");
+    history.replaceState(null, "", "#" + p.toString());
   }
 
-  window.showToast = function (msg) {
+  window.toast = function (msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.classList.remove("hidden");
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => el.classList.add("hidden"), 2000);
   };
 
-  window.copyText = function (txt, msg) {
+  window.copyTxt = function (txt, label, ev) {
+    if (ev) ev.stopPropagation();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => window.showToast(msg || "복사되었습니다!"));
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      window.showToast(msg || "복사되었습니다!");
+      navigator.clipboard.writeText(txt).then(() => window.toast(label || "복사 완료!"));
     }
   };
 
-  window.shareCurrentView = function () {
-    syncHash();
+  window.shareLink = function () {
+    saveHash();
     const url = window.location.href;
-    const label = `${DATA.plans[state.plan].name}${state.day !== "ALL" ? " · Day " + state.day : ""}`;
+    const title = `도쿄 4박 5일 (${state.plan === "A" ? "1안" : "2안"})`;
     if (navigator.share) {
-      navigator.share({ title: `도쿄 4박 5일 (${label})`, url }).catch(() => {});
+      navigator.share({ title, url }).catch(() => {});
     } else {
-      window.copyText(url, `현재 화면 링크 복사됨! (${label})`);
+      window.copyTxt(url, "현재 일정 링크가 복사되었습니다!");
     }
   };
 
   window.toggleTheme = function () {
-    const cur = document.documentElement.getAttribute("data-theme");
-    const next = cur === "dark" ? "light" : "dark";
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("tokyo_2027_theme", next);
-    updateThemeBtn();
+    document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
   };
 
-  function updateThemeBtn() {
-    const btn = document.getElementById("themeBtn");
-    if (!btn) return;
-    const cur = document.documentElement.getAttribute("data-theme");
-    btn.textContent = cur === "dark" ? "☀️ 라이트" : "🌙 다크";
-  }
-
-  window.toggleBookingPanel = function () {
-    const panel = document.getElementById("bookingPanel");
-    const btn = document.getElementById("toggleBookingBtn");
-    const hidden = panel.classList.toggle("hidden");
-    btn.textContent = hidden ? "✈️ 예약 정보 펼치기 ▼" : "✈️ 예약 정보 접기 ▲";
+  window.toggleResDetail = function () {
+    state.resOpen = !state.resOpen;
+    document.getElementById("resDetail").classList.toggle("hidden", !state.resOpen);
+    document.getElementById("resChevron").textContent = state.resOpen ? "접기 ▲" : "자세히 ▼";
   };
 
-  window.switchMainTab = function (tabId) {
-    state.tab = tabId;
-    ["itinerary", "compare", "checklist", "budget", "tips"].forEach((id) => {
-      document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId);
+  window.setTab = function (tab) {
+    state.tab = tab;
+    ["schedule", "compare", "info", "check"].forEach((t) => {
+      document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
     });
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tabId);
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === tab);
     });
-    syncHash();
+    saveHash();
   };
 
-  window.selectPlan = function (p) {
-    state.plan = p;
-    document.getElementById("btnPlanA").classList.toggle("active", p === "A");
-    document.getElementById("btnPlanB").classList.toggle("active", p === "B");
-
-    const planObj = DATA.plans[p];
-    document.getElementById("planBanner").innerHTML = `
-      <div>💡 <b>${planObj.name}:</b> ${planObj.summary}</div>
-      <div style="margin-top:4px;color:var(--text-muted);font-weight:600;">📌 ${planObj.dedup}</div>
-    `;
-    syncHash();
-    window.renderItinerary();
+  window.setPlan = function (plan) {
+    state.plan = plan;
+    document.getElementById("segA").classList.toggle("active", plan === "A");
+    document.getElementById("segB").classList.toggle("active", plan === "B");
+    saveHash();
+    renderSchedule();
   };
 
-  window.selectDay = function (d) {
-    state.day = d;
-    document.querySelectorAll(".day-pill").forEach((btn) => {
-      btn.classList.toggle("active", String(btn.dataset.day) === String(d));
-    });
-    syncHash();
-    window.renderItinerary();
+  window.setDay = function (day) {
+    state.day = day;
+    saveHash();
+    renderSchedule();
   };
 
-  window.setDay2Option = function (opt) {
+  window.setDay2Opt = function (opt) {
     state.day2Option = opt;
-    syncHash();
-    window.renderItinerary();
+    saveHash();
+    renderSchedule();
   };
 
-  function catBadge(cat) {
-    if (cat === "food") return `<span class="cat-tag cat-food">🍽️ 식사·카페</span>`;
-    if (cat === "spot") return `<span class="cat-tag cat-spot">🎢 관광·쇼핑</span>`;
-    return `<span class="cat-tag cat-move">🚇 이동·숙소</span>`;
+  function renderTimetable(planObj) {
+    const tt = planObj.timetable;
+    const rows = [
+      { key: "am", label: "오전" },
+      { key: "lunch", label: "점심" },
+      { key: "pm", label: "오후" },
+      { key: "dinner", label: "저녁" },
+      { key: "stay", label: "숙소" }
+    ];
+
+    const thead = `
+      <tr>
+        <th class="tt-row-lbl">${state.plan === "A" ? "1안" : "2안"}</th>
+        ${tt
+          .map(
+            (c) => `
+          <th onclick="setDay(${c.day})" class="${state.day === c.day ? "col-active" : ""}">
+            Day ${c.day}
+            <span class="tt-date">${c.date}</span>
+          </th>
+        `
+          )
+          .join("")}
+      </tr>
+    `;
+
+    const tbody = rows
+      .map(
+        (r) => `
+      <tr>
+        <td class="tt-row-lbl">${r.label}</td>
+        ${tt
+          .map(
+            (c) => `
+          <td onclick="setDay(${c.day})" style="cursor:pointer;" class="${state.day === c.day ? "tt-cell-active" : ""}">
+            ${c[r.key]}
+          </td>
+        `
+          )
+          .join("")}
+      </tr>
+    `
+      )
+      .join("");
+
+    document.getElementById("timetableHead").innerHTML = thead;
+    document.getElementById("timetableBody").innerHTML = tbody;
+    document.getElementById("planTagline").textContent = planObj.tagline;
   }
 
-  function escapeAttr(s) {
-    return String(s).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-  }
-
-  window.renderItinerary = function () {
-    const container = document.getElementById("itineraryContainer");
-    const cat = document.getElementById("catFilter").value;
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  function renderSchedule() {
     const planObj = DATA.plans[state.plan];
+    renderTimetable(planObj);
 
-    let html = "";
-    planObj.days.forEach((dObj) => {
-      if (state.day !== "ALL" && Number(state.day) !== dObj.day) return;
+    // Day pills active state
+    document.querySelectorAll(".day-btn").forEach((b) => {
+      b.classList.toggle("active", String(b.dataset.day) === String(state.day));
+    });
 
-      const rawItems = dObj.hasOptionToggle
-        ? state.day2Option === "A"
-          ? dObj.itemsA
-          : dObj.itemsB
-        : dObj.items;
+    const daysToRender =
+      state.day === "ALL" ? planObj.days : planObj.days.filter((d) => d.day === Number(state.day));
 
-      const filtered = rawItems.filter((it) => {
-        if (cat !== "ALL" && it.cat !== cat) return false;
-        if (!q) return true;
-        const hay = [it.time, it.place, it.sub || "", it.route || "", it.tip || "", it.map || ""]
-          .join(" ")
-          .toLowerCase();
-        return hay.includes(q);
-      });
+    const html = daysToRender
+      .map((d) => {
+        const items = d.hasOptionToggle ? (state.day2Option === "A" ? d.itemsA : d.itemsB) : d.items;
 
-      if (filtered.length === 0) return;
-
-      let optCompareHtml = "";
-      if (dObj.hasOptionToggle) {
-        optCompareHtml = `
-          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
-            <button onclick="setDay2Option('A')" class="btn ${state.day2Option === "A" ? "btn-primary" : ""}">
-              🏆 메인: 옵션 A (오전 츠지한·하브스 + 15시 After 3 야경)
+        const optSwitch = d.hasOptionToggle
+          ? `
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">
+            <button onclick="setDay2Opt('A')" class="mini-btn ${state.day2Option === "A" ? "active" : ""}">
+              옵션 A · 오전 도심맛집 + 15시 디즈니 (추천)
             </button>
-            <button onclick="setDay2Option('B')" class="btn ${state.day2Option === "B" ? "btn-primary" : ""}">
-              🔁 서브: 옵션 B (오전 오픈런 프로즌 DPA + 저녁 빈쵸)
+            <button onclick="setDay2Opt('B')" class="mini-btn ${state.day2Option === "B" ? "active" : ""}">
+              옵션 B · 오전 디즈니 오픈런 + 저녁 장어덮밥
             </button>
           </div>
-          <div class="table-wrap" style="margin-top:10px;">
-            <table class="data-table" style="background:var(--surface);border-radius:8px;overflow:hidden;">
-              <thead>
-                <tr><th>Day 2 옵션 비교</th><th>옵션 A — 15시 입장 (After 3)</th><th>옵션 B — 오전 오픈런 후 15:30 퇴장</th></tr>
-              </thead>
-              <tbody>
-                ${DATA.day2OptionCompare
-                  .map((r) => `<tr><td><b>${r.item}</b></td><td>${r.optA}</td><td>${r.optB}</td></tr>`)
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
-      }
+        `
+          : "";
 
-      html += `
-        <article class="card day-card">
-          <div class="day-header">
-            <div class="day-header-top">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <span class="pill pill-primary">Day ${dObj.day} · ${dObj.date}</span>
-                <h3 class="day-title">${dObj.title}</h3>
+        const stepsHtml = items
+          .map((it, idx) => {
+            const dotCls = it.type === "food" ? "dot-food" : it.type === "spot" ? "dot-spot" : "dot-stay";
+            const pillCls = it.type === "food" ? "pill-food" : it.type === "spot" ? "pill-spot" : "pill-stay";
+
+            return `
+            <div class="step-row">
+              <div class="step-time">${it.time}</div>
+              <div class="step-rail">
+                <div class="step-dot ${dotCls}">${idx + 1}</div>
+                <div class="step-line"></div>
               </div>
-              <span class="pill">${dObj.badge}</span>
-            </div>
-            ${dObj.note ? `<div class="warn-text" style="margin-top:6px;font-size:12.5px;">📌 ${dObj.note}</div>` : ""}
-            ${optCompareHtml}
-          </div>
-
-          <div>
-            ${filtered
-              .map(
-                (it) => `
-              <div class="timeline-item">
-                <div class="time-col">
-                  <span class="time-badge">${it.time}</span>
-                  ${catBadge(it.cat)}
-                </div>
-                <div class="item-body">
-                  <div class="item-head">
-                    <div class="item-place">${it.place}</div>
+              <div class="step-content">
+                <div class="place-card">
+                  <div class="place-top">
+                    <div class="place-title-wrap">
+                      <span class="type-pill ${pillCls}">${it.tag}</span>
+                      <span class="place-name">${it.place}</span>
+                    </div>
                     ${
                       it.map
-                        ? `<div style="display:flex;gap:5px;flex-shrink:0;">
-                            <button onclick="copyText('${escapeAttr(it.map)}', '검색어 복사: ${escapeAttr(it.map)}')" class="btn btn-sm">복사 📋</button>
-                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.map)}" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="text-decoration:none;">구글맵 ↗</a>
-                          </div>`
+                        ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.map)}" target="_blank" rel="noopener" class="map-link">📍 지도</a>`
                         : ""
                     }
                   </div>
-                  ${it.route ? `<div class="item-route">🚇 ${it.route}</div>` : ""}
-                  ${it.tip ? `<div class="item-tip">💡 ${it.tip}</div>` : ""}
-                  ${it.sub ? `<div class="item-sub">🔁 <b>대안 / Sub:</b> ${it.sub}</div>` : ""}
+                  <div class="place-desc">${it.desc}</div>
+                  ${it.move ? `<div class="move-chip">🚇 ${it.move}</div>` : ""}
+                  ${
+                    it.sub
+                      ? `<details class="sub-box">
+                          <summary>＋ 웨이팅·예약 실패 시 플랜 B 보기</summary>
+                          <div class="sub-body">${it.sub}</div>
+                        </details>`
+                      : ""
+                  }
                 </div>
               </div>
-            `
-              )
-              .join("")}
+            </div>
+          `;
+          })
+          .join("");
+
+        return `
+          <div class="day-panel">
+            <div class="day-head">
+              <div class="day-head-left">
+                <div class="day-num-row">
+                  <span class="day-num">Day ${d.day}</span>
+                  <span class="day-date-txt">${d.date}</span>
+                </div>
+                <div class="day-summary">${d.title}</div>
+              </div>
+              <span class="pass-badge">${d.badge}</span>
+            </div>
+            ${optSwitch}
+            <div class="steps-list">${stepsHtml}</div>
           </div>
-        </article>
-      `;
-    });
+        `;
+      })
+      .join("");
 
-    container.innerHTML =
-      html ||
-      `<div class="card card-pad" style="text-align:center;color:var(--text-muted);margin-top:16px;">조건에 맞는 일정이 없습니다. 필터나 검색어를 초기화해 주세요.</div>`;
-  };
-
-  window.toggleCheck = function (id) {
-    state.checks[id] = !state.checks[id];
-    localStorage.setItem("tokyo_2027_checks_v1", JSON.stringify(state.checks));
-    renderChecklist();
-  };
-
-  window.addCustomCheck = function () {
-    const inp = document.getElementById("customCheckInput");
-    const val = inp.value.trim();
-    if (!val) return;
-    const id = "custom_" + Date.now();
-    state.customChecks.push({ id, text: val });
-    localStorage.setItem("tokyo_2027_custom_checks_v1", JSON.stringify(state.customChecks));
-    inp.value = "";
-    renderChecklist();
-    window.showToast("체크 항목이 추가되었습니다!");
-  };
-
-  window.deleteCustomCheck = function (id, ev) {
-    ev.preventDefault();
-    ev.stopPropagation();
-    state.customChecks = state.customChecks.filter((c) => c.id !== id);
-    delete state.checks[id];
-    localStorage.setItem("tokyo_2027_custom_checks_v1", JSON.stringify(state.customChecks));
-    localStorage.setItem("tokyo_2027_checks_v1", JSON.stringify(state.checks));
-    renderChecklist();
-  };
-
-  window.resetChecklist = function () {
-    state.checks = {};
-    localStorage.removeItem("tokyo_2027_checks_v1");
-    renderChecklist();
-    window.showToast("체크 상태가 초기화되었습니다.");
-  };
-
-  function renderChecklist() {
-    const renderList = (arr, targetId, removable) => {
-      document.getElementById(targetId).innerHTML = arr
-        .map((item) => {
-          const done = !!state.checks[item.id];
-          return `
-            <label class="check-item ${done ? "done" : ""}">
-              <input type="checkbox" ${done ? "checked" : ""} onchange="toggleCheck('${item.id}')" />
-              <span style="flex:1;">${item.text}</span>
-              ${
-                removable
-                  ? `<button onclick="deleteCustomCheck('${item.id}', event)" class="btn btn-sm" title="삭제">✕</button>`
-                  : ""
-              }
-            </label>
-          `;
-        })
-        .join("");
-    };
-
-    renderList(DATA.prebookChecks, "preBookList", false);
-    renderList([...DATA.packingChecks, ...state.customChecks], "packingList", false);
-
-    if (state.customChecks.length > 0) {
-      renderList(DATA.packingChecks, "packingList", false);
-      document.getElementById("customCheckList").innerHTML = state.customChecks
-        .map((item) => {
-          const done = !!state.checks[item.id];
-          return `
-            <label class="check-item ${done ? "done" : ""}">
-              <input type="checkbox" ${done ? "checked" : ""} onchange="toggleCheck('${item.id}')" />
-              <span style="flex:1;">${item.text}</span>
-              <button onclick="deleteCustomCheck('${item.id}', event)" class="btn btn-sm">삭제</button>
-            </label>
-          `;
-        })
-        .join("");
-    } else {
-      document.getElementById("customCheckList").innerHTML = "";
-    }
-
-    const allItems = [...DATA.prebookChecks, ...DATA.packingChecks, ...state.customChecks];
-    const doneCount = allItems.filter((i) => state.checks[i.id]).length;
-    const total = allItems.length;
-    const pct = total ? Math.round((doneCount / total) * 100) : 0;
-
-    document.getElementById("checkProgressText").textContent = `${doneCount} / ${total} 완료 (${pct}%)`;
-    document.getElementById("checkProgressBar").style.width = pct + "%";
-    document.getElementById("navCheckBadge").textContent = `${doneCount}/${total}`;
+    document.getElementById("timelineOutput").innerHTML = html;
   }
 
-  window.setPersonMode = function (mult) {
-    state.personMult = mult;
-    document.getElementById("btnPer1").classList.toggle("btn-primary", mult === 1);
-    document.getElementById("btnPer4").classList.toggle("btn-primary", mult === 4);
+  // Budget & Info Tab
+  window.setPerson = function (m) {
+    state.personMult = m;
+    document.getElementById("pBtn1").classList.toggle("active", m === 1);
+    document.getElementById("pBtn4").classList.toggle("active", m === 4);
     window.renderBudget();
   };
 
-  function fmtWon(yen, fx100) {
-    const won = Math.round((yen * (fx100 / 100)) / 1000) * 1000;
-    return (won / 10000).toFixed(1) + "만 원";
+  function krwStr(yen, fx) {
+    const won = Math.round((yen * (fx / 100)) / 1000) * 1000;
+    return (won / 10000).toFixed(1) + "만";
   }
 
   window.renderBudget = function () {
-    const fx = Number(document.getElementById("fxSlider").value);
-    document.getElementById("fxReadout").textContent = `100엔 = ${fx}원`;
+    const fx = Number(document.getElementById("fxRange").value);
+    document.getElementById("fxLabel").textContent = `100엔 = ${fx}원`;
     const m = state.personMult;
-    const pLabel = m === 1 ? "1인 기준" : "4인 총합";
+    const unit = m === 1 ? "1인" : "4인 합계";
+    const hotel = m === 1 ? "42.2만 원" : "168.9만 원";
 
-    const hotelKRW = m === 1 ? 422127 : 1688508;
-    const sumPlan = (arr) =>
-      arr.reduce((acc, r) => ({ min: acc.min + r.min * m, max: acc.max + r.max * m }), { min: 0, max: 0 });
-    const totA = sumPlan(DATA.budgets.A);
-    const totB = sumPlan(DATA.budgets.B);
+    const sum = (arr) => arr.reduce((a, r) => ({ min: a.min + r.min * m, max: a.max + r.max * m }), { min: 0, max: 0 });
+    const sA = sum(DATA.budgets.A);
+    const sB = sum(DATA.budgets.B);
 
-    const grandMinA = hotelKRW + Math.round(totA.min * (fx / 100));
-    const grandMaxA = hotelKRW + Math.round(totA.max * (fx / 100));
-    const grandMinB = hotelKRW + Math.round(totB.min * (fx / 100));
-    const grandMaxB = hotelKRW + Math.round(totB.max * (fx / 100));
-
-    document.getElementById("budgetSummaryCards").innerHTML = `
-      <div class="info-box">
-        <div style="color:var(--text-muted);font-size:12px;">🏨 확정 숙박비 (${pLabel} · 결제완료)</div>
-        <div class="mono" style="font-size:18px;font-weight:800;margin:4px 0;">${hotelKRW.toLocaleString()}원</div>
-        <div style="color:var(--text-muted);font-size:12px;">몬토레 2박(114.2만) + 히즈 2박(54.7만)</div>
+    document.getElementById("budgetKpis").innerHTML = `
+      <div class="res-box">
+        <div style="color:var(--text-muted);font-size:12px;">🏨 확정 숙박비 (${unit} · 결제완료)</div>
+        <div style="font-size:18px;font-weight:800;margin-top:2px;">${hotel}</div>
+        <div style="font-size:12px;color:var(--text-muted);">몬토레 2박 + 히즈 2박</div>
       </div>
-      <div class="info-box">
-        <div style="color:var(--text-muted);font-size:12px;">🅰️ 1안 현지 경비 (${pLabel})</div>
-        <div class="mono" style="font-size:18px;font-weight:800;margin:4px 0;">¥${totA.min.toLocaleString()} ~ ¥${totA.max.toLocaleString()}</div>
-        <div style="font-weight:700;font-size:12.5px;">약 ${fmtWon(totA.min, fx)} ~ ${fmtWon(totA.max, fx)}</div>
-        <div style="color:var(--text-muted);font-size:11.5px;margin-top:2px;">숙박 합산 시: ${(grandMinA / 10000).toFixed(1)}~${(grandMaxA / 10000).toFixed(1)}만 원</div>
+      <div class="res-box">
+        <div style="color:var(--text-muted);font-size:12px;">🅰️ 1안 현지 경비 (${unit})</div>
+        <div class="mono" style="font-size:18px;font-weight:800;margin-top:2px;">약 ${krwStr(sA.min, fx)} ~ ${krwStr(sA.max, fx)} 원</div>
+        <div class="mono" style="font-size:12px;color:var(--text-muted);">¥${sA.min.toLocaleString()} ~ ¥${sA.max.toLocaleString()}</div>
       </div>
-      <div class="info-box">
-        <div style="color:var(--text-muted);font-size:12px;">🅱️ 2안 현지 경비 (${pLabel})</div>
-        <div class="mono" style="font-size:18px;font-weight:800;margin:4px 0;">¥${totB.min.toLocaleString()} ~ ¥${totB.max.toLocaleString()}</div>
-        <div style="font-weight:700;font-size:12.5px;">약 ${fmtWon(totB.min, fx)} ~ ${fmtWon(totB.max, fx)}</div>
-        <div style="color:var(--text-muted);font-size:11.5px;margin-top:2px;">숙박 합산 시: ${(grandMinB / 10000).toFixed(1)}~${(grandMaxB / 10000).toFixed(1)}만 원</div>
+      <div class="res-box">
+        <div style="color:var(--text-muted);font-size:12px;">🅱️ 2안 현지 경비 (${unit})</div>
+        <div class="mono" style="font-size:18px;font-weight:800;margin-top:2px;">약 ${krwStr(sB.min, fx)} ~ ${krwStr(sB.max, fx)} 원</div>
+        <div class="mono" style="font-size:12px;color:var(--text-muted);">¥${sB.min.toLocaleString()} ~ ¥${sB.max.toLocaleString()}</div>
       </div>
     `;
 
-    const buildTable = (title, rows, tot) => `
-      <div class="card card-pad">
-        <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">${title} (${pLabel})</h3>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>구분</th><th>세부 내역</th><th class="text-right">엔화</th><th class="text-right">원화(약)</th></tr>
-            </thead>
+    const tbl = (title, arr, tot) => `
+      <div class="section-card" style="margin-top:0;">
+        <h3 class="section-title" style="margin-bottom:10px;">${title} (${unit})</h3>
+        <div class="clean-table-wrap">
+          <table class="clean-table">
+            <thead><tr><th>항목</th><th>내역</th><th class="text-right">엔화</th><th class="text-right">원화</th></tr></thead>
             <tbody>
-              ${rows
+              ${arr
                 .map((r) => {
-                  const rMin = r.min * m;
-                  const rMax = r.max * m;
-                  const yenStr =
-                    rMin === rMax ? `¥${rMin.toLocaleString()}` : `¥${rMin.toLocaleString()}~${rMax.toLocaleString()}`;
-                  const wonStr = rMin === rMax ? fmtWon(rMin, fx) : `${fmtWon(rMin, fx)}~${fmtWon(rMax, fx)}`;
-                  return `<tr>
-                    <td style="white-space:nowrap;font-weight:700;">${r.label}</td>
-                    <td style="color:var(--text-muted);">${r.desc}</td>
-                    <td class="mono text-right" style="white-space:nowrap;">${yenStr}</td>
-                    <td class="mono text-right" style="white-space:nowrap;">${wonStr}</td>
-                  </tr>`;
+                  const mn = r.min * m, mx = r.max * m;
+                  const y = mn === mx ? `¥${mn.toLocaleString()}` : `¥${mn.toLocaleString()}~${mx.toLocaleString()}`;
+                  const w = mn === mx ? `${krwStr(mn, fx)}` : `${krwStr(mn, fx)}~${krwStr(mx, fx)}`;
+                  return `<tr><td><b>${r.label}</b></td><td style="color:var(--text-sub);">${r.desc}</td><td class="text-right mono">${y}</td><td class="text-right mono"><b>${w}</b></td></tr>`;
                 })
                 .join("")}
-              <tr class="total-row">
-                <td colspan="2">현지 소계 (개인 가챠·쇼핑 ¥${(10000 * m).toLocaleString()}~ 별도)</td>
-                <td class="mono text-right">¥${tot.min.toLocaleString()}~${tot.max.toLocaleString()}</td>
-                <td class="mono text-right">${fmtWon(tot.min, fx)}~${fmtWon(tot.max, fx)}</td>
+              <tr style="background:var(--surface-sub);font-weight:800;">
+                <td colspan="2">합계 (개인 쇼핑·가챠 별도)</td>
+                <td class="text-right mono">¥${tot.min.toLocaleString()}~${tot.max.toLocaleString()}</td>
+                <td class="text-right mono">${krwStr(tot.min, fx)}~${krwStr(tot.max, fx)}</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
     `;
-
-    document.getElementById("budgetDetailTables").innerHTML =
-      buildTable("🅰️ 1안 현지 경비 내역", DATA.budgets.A, totA) +
-      buildTable("🅱️ 2안 현지 경비 내역", DATA.budgets.B, totB);
+    document.getElementById("budgetTables").innerHTML =
+      tbl("🅰️ 1안 현지 경비", DATA.budgets.A, sA) + tbl("🅱️ 2안 현지 경비", DATA.budgets.B, sB);
   };
 
-  function renderTransitTable() {
-    const tbody = document.getElementById("transitPassBody");
-    if (!tbody) return;
-    tbody.innerHTML = DATA.transitPasses
-      .map(
-        (p) => `
-      <tr>
-        <td style="font-weight:700;">${p.name}</td>
-        <td class="mono">${p.price}</td>
-        <td>${p.usage}</td>
-        <td style="font-weight:800;white-space:nowrap;">${p.verdict}</td>
-      </tr>
-    `
-      )
-      .join("");
-  }
-
-  window.renderMapBookmarks = function () {
-    const q = document.getElementById("mapSearchInput").value.trim().toLowerCase();
+  window.renderMaps = function () {
+    const q = document.getElementById("mapFilter").value.trim().toLowerCase();
     const list = DATA.mapQueries.filter(
       (m) => !q || m.kr.toLowerCase().includes(q) || m.jp.toLowerCase().includes(q) || m.tag.toLowerCase().includes(q)
     );
-    document.getElementById("mapBookmarksGrid").innerHTML = list
+    document.getElementById("mapGrid").innerHTML = list
       .map(
         (m) => `
-      <div class="info-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <span style="font-weight:800;font-size:13px;">${m.kr}</span>
-            <span class="pill" style="font-size:11px;padding:1px 7px;">${m.tag}</span>
-          </div>
-          <div class="mono" style="margin-top:4px;color:var(--text-muted);font-size:12px;user-select:all;">${m.jp}</div>
+      <div class="res-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="min-width:0;">
+          <div style="font-weight:750;font-size:13.5px;">${m.kr} <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">· ${m.tag}</span></div>
+          <div class="mono" style="font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.jp}</div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button onclick="copyText('${escapeAttr(m.jp)}', '복사됨: ${escapeAttr(m.jp)}')" class="btn btn-sm" style="flex:1;">검색어 복사 📋</button>
-          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.jp)}" target="_blank" rel="noopener" class="btn btn-sm btn-primary" style="flex:1;text-decoration:none;">구글맵 열기 ↗</a>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          <button onclick="copyTxt('${m.jp.replace(/'/g, "\\'")}', '검색어 복사됨!')" class="mini-btn">복사</button>
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.jp)}" target="_blank" rel="noopener" class="map-link">지도 ↗</a>
         </div>
       </div>
     `
@@ -467,22 +340,68 @@
       .join("");
   };
 
-  // Register offline Service Worker for GitHub Pages HTTPS
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+  // Checklist
+  window.toggleChk = function (id) {
+    state.checks[id] = !state.checks[id];
+    localStorage.setItem("tokyo_2027_checks_v1", JSON.stringify(state.checks));
+    renderChecks();
+  };
+
+  window.resetChks = function () {
+    state.checks = {};
+    localStorage.removeItem("tokyo_2027_checks_v1");
+    renderChecks();
+    window.toast("체크리스트를 초기화했습니다.");
+  };
+
+  function renderChecks() {
+    const draw = (arr, id) => {
+      document.getElementById(id).innerHTML = arr
+        .map((c) => {
+          const done = !!state.checks[c.id];
+          return `
+          <label class="chk-row ${done ? "done" : ""}">
+            <input type="checkbox" ${done ? "checked" : ""} onchange="toggleChk('${c.id}')" />
+            <span>${c.text}</span>
+          </label>
+        `;
+        })
+        .join("");
+    };
+    draw(DATA.prebookChecks, "chkPre");
+    draw(DATA.packingChecks, "chkPack");
+
+    const all = [...DATA.prebookChecks, ...DATA.packingChecks];
+    const done = all.filter((x) => state.checks[x.id]).length;
+    const pct = Math.round((done / all.length) * 100);
+    document.getElementById("chkCount").textContent = `${done}/${all.length}`;
+    document.getElementById("chkStatus").textContent = `${done} / ${all.length} 완료 (${pct}%)`;
+    document.getElementById("chkFill").style.width = pct + "%";
   }
 
-  // Boot App
-  applyHashState();
-  updateThemeBtn();
-  document.getElementById("finalWarnText").textContent = DATA.meta.finalCheckWarning;
-  renderTransitTable();
-  window.selectPlan(state.plan);
-  window.selectDay(state.day);
-  window.switchMainTab(state.tab);
-  renderChecklist();
+  // Static tables
+  function initStaticTables() {
+    document.getElementById("passBody").innerHTML = DATA.transitPasses
+      .map((p) => `<tr><td><b>${p.name}</b></td><td class="mono">${p.price}</td><td>${p.usage}</td><td><b>${p.verdict}</b></td></tr>`)
+      .join("");
+    document.getElementById("optCompareBody").innerHTML = DATA.day2OptionCompare
+      .map((r) => `<tr><td><b>${r.item}</b></td><td>${r.optA}</td><td>${r.optB}</td></tr>`)
+      .join("");
+    document.getElementById("warnText").textContent = DATA.meta.finalCheckWarning;
+  }
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+
+  // Init
+  loadHash();
+  document.getElementById("themeBtn").textContent =
+    document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+  initStaticTables();
+  window.setPlan(state.plan);
+  window.setTab(state.tab);
   window.renderBudget();
-  window.renderMapBookmarks();
+  window.renderMaps();
+  renderChecks();
 })();
