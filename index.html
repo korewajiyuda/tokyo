@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>도쿄 4박 5일 여행 일정표 — 1안 & 2안 (2027.01.08~01.12)</title>
+  <meta name="description" content="2027.01.08(금)~01.12(화) 4인 도쿄 4박 5일 1안·2안 비교 일정표, 맛집·전철 동선, 체크리스트, 환율 예산 계산기 및 구글맵 북마크" />
+  <meta name="theme-color" content="#1e3a8a" />
+
+  <!-- KakaoTalk / Open Graph Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🗼 도쿄 4박 5일 여행 일정표 (2027.01.08 ~ 01.12 · 4인)" />
+  <meta property="og:description" content="1안(가마쿠라·고엔지 + 월 디즈니 종일) vs 2안(도심 맛집 + 토 디즈니 After 3) 실시간 일정·예산·체크리스트·구글맵" />
+  <meta property="og:image" content="./assets/img/icon.svg" />
+
+  <!-- Mobile Web App / PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="도쿄 4박5일" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/img/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Header & Confirmed Reservations -->
+    <header class="card card-pad">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="pill pill-primary">2027.01.08(금) ~ 01.12(화)</span>
+            <span class="pill pill-accent">4박 5일 · 성인 4인</span>
+            <span class="pill">🌇 1월 일몰 약 16:45</span>
+          </div>
+          <h1 class="hero-title">🗼 도쿄 4박 5일 여행 마스터 일정표</h1>
+          <p class="hero-sub">
+            1안(가마쿠라·고엔지 + 월요일 디즈니씨 종일) vs 2안(도심 맛집 + 토요일 디즈니씨 After 3) 동선·예산·체크리스트
+          </p>
+        </div>
+
+        <div class="action-bar">
+          <button onclick="shareCurrentView()" class="btn btn-primary" title="지금 보고 있는 안/일차 링크 공유">
+            🔗 현재 화면 공유
+          </button>
+          <button onclick="toggleTheme()" id="themeBtn" class="btn">
+            🌙 다크
+          </button>
+          <button onclick="toggleBookingPanel()" id="toggleBookingBtn" class="btn">
+            ✈️ 예약 정보 접기 ▲
+          </button>
+        </div>
+      </div>
+
+      <div id="bookingPanel" class="booking-grid">
+        <div class="info-box">
+          <div class="info-box-head">
+            <span>✈️ 항공권 (대한항공 · 위탁수하물 1인 1개 무료)</span>
+            <button onclick="copyText('DT3NN2', '예약번호 DT3NN2 복사됨!')" class="btn btn-sm mono">
+              예약번호: DT3NN2 📋
+            </button>
+          </div>
+          <div><b>가는 편:</b> 1/8(금) <span class="mono"><b>15:50</b></span> 김포(GMP) → <span class="mono"><b>17:50</b></span> 하네다 T3 (<b>KE2109</b>)</div>
+          <div style="margin-top:3px;"><b>오는 편:</b> 1/12(화) <span class="mono"><b>20:05</b></span> 하네다 T3 → <span class="mono"><b>22:35</b></span> 김포 (<b>KE2110</b>)</div>
+          <div class="warn-text" style="margin-top:5px;">
+            ※ 1/12(화) 17:40까지 하네다 T3 도착 필수 (위탁수하물 부치기 전 세관 단말에 여권 터치 후 면세 환급!)
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-head">
+            <span>🏨 확정 숙소 2곳 (도보 10분 · Day 3 아침 이사)</span>
+            <span style="color:var(--text-muted);font-size:12px;">4박 합계 1,688,508원 (1인 42.2만)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <span><b>① 호텔 몬토레 긴자</b> (1/8~1/10 · 커넥팅룸)</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%A2%E3%83%B3%E3%83%88%E3%83%AC%E9%8A%80%E5%BA%A7" target="_blank" rel="noopener"><b>구글맵 ↗</b></a>
+          </div>
+          <div style="color:var(--text-muted);font-size:12px;">긴자잇초메역 10번 출구 1분 · 다카라초역 380m · 무료취소 ~1/4(월) 00:00 전</div>
+
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px;">
+            <span><b>② 히즈 호텔 긴자</b> (1/10~1/12 · 아파트형·세탁기)</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=HIZ+HOTEL+Ginza" target="_blank" rel="noopener"><b>구글맵 ↗</b></a>
+          </div>
+          <div class="warn-text" style="font-size:12px;">
+            ⚠️ 더블1+소파베드1 → 4인 침구 &amp; 1/10 오전 짐 보관 사전 메시지 필수! (무료취소 ~1/3(일) 00:00 전)
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Main Tabs -->
+    <nav class="sticky-nav" aria-label="주요 메뉴">
+      <div class="nav-scroll">
+        <button onclick="switchMainTab('itinerary')" data-tab="itinerary" class="tab-btn active">
+          🗓️ 일차별 일정표 (1안·2안)
+        </button>
+        <button onclick="switchMainTab('compare')" data-tab="compare" class="tab-btn">
+          ⚖️ 1안 vs 2안 &amp; 휴무 점검
+        </button>
+        <button onclick="switchMainTab('checklist')" data-tab="checklist" class="tab-btn">
+          ✅ 체크리스트 (<span id="navCheckBadge">0/18</span>)
+        </button>
+        <button onclick="switchMainTab('budget')" data-tab="budget" class="tab-btn">
+          💰 예산 &amp; 환율 계산기
+        </button>
+        <button onclick="switchMainTab('tips')" data-tab="tips" class="tab-btn">
+          🚇 디즈니·교통·면세 &amp; 구글맵 24선
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- ==================== TAB 1: ITINERARY ==================== -->
+    <main id="tab-itinerary">
+      <div class="card card-pad">
+        <div class="plan-grid">
+          <button id="btnPlanA" onclick="selectPlan('A')" class="plan-card active">
+            <div class="plan-card-head">
+              <span>🅰️ 1안 — 도쿄 동서 종단 풀코스</span>
+              <span class="pill" style="font-size:11px;">★★★★☆</span>
+            </div>
+            <p class="plan-card-desc">
+              토 가마쿠라·고엔지 코코치 야키니쿠 · 일 아사쿠사·아키하바라 · 월(공휴일) 디즈니씨 종일
+            </p>
+          </button>
+
+          <button id="btnPlanB" onclick="selectPlan('B')" class="plan-card">
+            <div class="plan-card-head">
+              <span>🅱️ 2안 — 동쪽·도심 여유 집중 코스</span>
+              <span class="pill" style="font-size:11px;">★★☆☆☆</span>
+            </div>
+            <p class="plan-card-desc">
+              숙소 지하철 30분 내! 토 츠지한·하브스 + 디즈니 After 3 · 일 가마쿠라·신바시 · 월 아사쿠사·쓰키시마
+            </p>
+          </button>
+        </div>
+
+        <div id="planBanner" class="info-box" style="margin-top:12px;"></div>
+
+        <div class="filter-bar">
+          <div class="nav-scroll">
+            <button onclick="selectDay('ALL')" data-day="ALL" class="day-pill active">전체 일정</button>
+            <button onclick="selectDay(1)" data-day="1" class="day-pill">Day 1 (1/8 금)</button>
+            <button onclick="selectDay(2)" data-day="2" class="day-pill">Day 2 (1/9 토)</button>
+            <button onclick="selectDay(3)" data-day="3" class="day-pill">Day 3 (1/10 일·이사)</button>
+            <button onclick="selectDay(4)" data-day="4" class="day-pill">Day 4 (1/11 월·공휴일)</button>
+            <button onclick="selectDay(5)" data-day="5" class="day-pill">Day 5 (1/12 화·출국)</button>
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="catFilter" onchange="renderItinerary()" class="input-ctrl" aria-label="유형 필터">
+              <option value="ALL">전체 유형</option>
+              <option value="food">🍽️ 식사·카페</option>
+              <option value="spot">🎢 관광·쇼핑</option>
+              <option value="move">🚇 이동·숙소</option>
+            </select>
+            <input id="searchInput" oninput="renderItinerary()" type="search" placeholder="장소·메뉴·노선 검색..." class="input-ctrl" style="min-width:165px;flex:1;" />
+          </div>
+        </div>
+      </div>
+
+      <div id="itineraryContainer"></div>
+    </main>
+
+    <!-- ==================== TAB 2: COMPARE & HOLIDAY AUDIT ==================== -->
+    <section id="tab-compare" class="hidden">
+      <div class="card card-pad" style="margin-bottom:14px;">
+        <h2 style="margin:0 0 6px;font-size:17px;font-weight:800;">⚖️ 1안 vs 2안 한눈에 비교</h2>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-muted);">
+          두 안 모두 마지막 날 시바코엔에서 도쿄타워 일몰을 보고 하마마쓰초에서 모노레일로 하네다로 이동해 마무리합니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th style="width:120px;">비교 항목</th><th>🅰️ 1안 — 동서 종단 풀코스</th><th>🅱️ 2안 — 동쪽·도심 여유 코스</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>일정 뼈대</b></td><td>금 신바시 → <b>토 가마쿠라·고엔지</b> → 일 아사쿠사·아키하바라(이사) → <b>월 디즈니씨 종일</b> → 화 쓰키지·아오야마·시부야·시바코엔</td><td>금 긴자 모츠나베 → <b>토 니혼바시·긴자 + 디즈니씨 15시~</b> → <b>일 가마쿠라·신바시</b>(이사) → 월 아사쿠사·아키하바라·쓰키시마 → 화 쓰키지·아오야마·시부야·시바코엔</td></tr>
+              <tr><td><b>동선 난이도</b></td><td>★★★★☆ (토요일 신주쿠→후지사와→가마쿠라→고엔지 장거리, 월요일 디즈니 12시간 연속)</td><td>★★☆☆☆ (모든 동선이 숙소 기준 지하철 30분 이내, 하루씩 쉬어가는 리듬)</td></tr>
+              <tr><td><b>디즈니씨</b></td><td>1/11(월·공휴일) <b>1-Day ¥9,900</b>, 오픈런~폐장</td><td>1/9(토) <b>After 3 ¥7,900</b>, 15:00~21:00 (옵션 B 전환 가능)</td></tr>
+              <tr><td><b>획득 포인트</b></td><td>판타지 스프링스 포함 어트랙션 최다, 야키니쿠 코코치·고엔지 가챠</td><td>츠지한·하브스·오오야마·마코짱·꼬치카츠 다나카·쓰키시마 몬자·빈쵸까지 도심 맛집 최다, 체력 여유</td></tr>
+              <tr><td><b>포기 포인트</b></td><td>오오야마(긴자)·츠지한·하브스·빈쵸·쓰키시마·꼬치카츠 다나카 제외(또는 선택지)</td><td>고엔지·신주쿠 전체 제외, 디즈니 어트랙션 수(약 4~6개)</td></tr>
+              <tr><td><b>3연휴 영향</b></td><td>공휴일 디즈니 혼잡 감수 → 오픈런 필수</td><td>공휴일 아사쿠사 → 08:40 아침 일찍 시작</td></tr>
+              <tr><td><b>1인 현지 경비</b></td><td class="mono">약 ¥55,800~67,300 (약 47~57만 원)</td><td class="mono">약 ¥53,800~63,800 (약 46~54만 원)</td></tr>
+              <tr><td><b>숙박비(결제완료)</b></td><td class="mono">1,688,508원 (1인 약 42.2만 원)</td><td class="mono">동일</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-pad">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">📅 날짜·요일 확정 조건</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+            <div class="info-box"><b>1/8(금):</b> 18:40쯤 입국 완료 → 저녁 식사만 가능</div>
+            <div class="info-box"><b>1/9(토):</b> 주말 → 디즈니·가마쿠라·츠지한 혼잡</div>
+            <div class="info-box"><b>1/10(일) 숙소 이동일:</b> 11:00 아웃 / 16:00 인 → 아침에 히즈 호텔에 짐 맡기고 출발. 쓰키지·R/Q·신바시 일부 휴무</div>
+            <div class="info-box"><b>1/11(월·성인의 날):</b> 일본 3연휴 마지막 날 → 관광지 혼잡, 쓰키지 다수 휴무, 코코치·R/Q 휴무. 공휴일이라 디즈니 After 3 가능</div>
+            <div class="info-box"><b>1/12(화) 출국일(20:05):</b> 팡메종·Umino tonari·코코치 휴무, <b>쓰키지 장외시장 영업</b> → 쓰키지는 화요일 아침으로 확정!</div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🔍 정기휴무 충돌 점검표</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>가게</th><th>정기휴무</th><th>1안 배치</th><th>2안 배치</th><th>판정</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>팡 메종 긴자점</b></td><td>화</td><td>Day 3(일) 아침</td><td>Day 2(토) 오전</td><td style="color:var(--ok-fg);font-weight:800;">✅ 통과</td></tr>
+                <tr><td><b>cafe Umino tonari</b></td><td>화·수·목</td><td>Day 2(토)</td><td>Day 3(일)</td><td style="color:var(--ok-fg);font-weight:800;">✅ 통과</td></tr>
+                <tr><td><b>야키니쿠 코코치</b></td><td>월·화</td><td>Day 2(토) 저녁</td><td>—</td><td style="color:var(--ok-fg);font-weight:800;">✅ 예약필수</td></tr>
+                <tr><td><b>R/Q (소토칸다)</b></td><td>일·월</td><td>Day 1(금) Sub</td><td>Day 1(금) 2차</td><td style="color:var(--warn-fg);font-weight:800;">⚠️ 금요일만</td></tr>
+                <tr><td><b>쓰키지 장외시장</b></td><td>일·공휴일</td><td>Day 5(화) 아침</td><td>Day 5(화) 아침</td><td style="color:var(--ok-fg);font-weight:800;">✅ 통과</td></tr>
+                <tr><td><b>야키톤 마코짱</b></td><td>무휴(주말15~)</td><td>Day 1(금)</td><td>Day 3(일)</td><td style="color:var(--ok-fg);font-weight:800;">✅ 통과</td></tr>
+                <tr><td><b>신바시 스시마사</b></td><td>요일별 상이</td><td>Day 1 Sub</td><td>Day 3 Sub</td><td style="color:var(--warn-fg);font-weight:800;">⚠️ 일요확인</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CHECKLIST ==================== -->
+    <section id="tab-checklist" class="hidden">
+      <div class="card card-pad" style="margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h2 style="margin:0 0 3px;font-size:17px;font-weight:800;">✅ 사전 예약 &amp; 1월 준비물 체크리스트</h2>
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">체크 내역과 직접 추가한 준비물은 이 스마트폰/PC 브라우저에 자동 저장됩니다.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="checkProgressText" class="mono" style="font-weight:800;font-size:13px;">0 / 18 완료 (0%)</span>
+            <button onclick="resetChecklist()" class="btn btn-sm">체크 초기화</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="checkProgressBar" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-pad">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🚨 출발 전 사전 예약 &amp; 필수 체크 (9개)</h3>
+          <div id="preBookList"></div>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🧳 1월 방한·실전 준비물 (9개 + 직접 추가)</h3>
+          <div id="packingList"></div>
+          <div id="customCheckList"></div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input id="customCheckInput" onkeydown="if(event.key==='Enter')addCustomCheck()" type="text" placeholder="개인 준비물 추가 (예: 상비약, 돼지코)..." class="input-ctrl" style="flex:1;" />
+            <button onclick="addCustomCheck()" class="btn btn-primary">+ 추가</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BUDGET ==================== -->
+    <section id="tab-budget" class="hidden">
+      <div class="card card-pad" style="margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0 0 3px;font-size:17px;font-weight:800;">💰 실시간 환율 연동 예산 계산기</h2>
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">식비는 추정치(±30%), 항공권 제외, 숙박은 이미 결제한 확정 금액 기준입니다.</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="btnPer1" onclick="setPersonMode(1)" class="btn btn-primary">1인 기준</button>
+            <button id="btnPer4" onclick="setPersonMode(4)" class="btn">4인 총합</button>
+          </div>
+        </div>
+
+        <div class="info-box" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;">
+            💴 환율 설정 (100엔):
+            <input id="fxSlider" type="range" min="780" max="980" step="5" value="850" oninput="renderBudget()" style="width:170px;accent-color:var(--primary);" />
+          </label>
+          <span id="fxReadout" class="pill pill-primary mono">100엔 = 850원</span>
+        </div>
+
+        <div id="budgetSummaryCards" class="grid-3"></div>
+      </div>
+
+      <div id="budgetDetailTables" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== TAB 5: TIPS & GOOGLE MAPS ==================== -->
+    <section id="tab-tips" class="hidden">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="card card-pad">
+          <h3 style="margin:0 0 8px;font-size:15px;font-weight:800;">🎢 2026.09~ 디즈니 변경점</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+            <li>무료 <b>40주년 프라이어리티 패스 종료(2026.08.31)</b> → 대기 단축은 <b>유료 DPA</b>뿐 (일반 ¥1,500~2,000 / 판타지 스프링스 3대 어트랙션 +¥500).</li>
+            <li><b>판타지 스프링스</b>는 무료 스탠바이 패스 또는 유료 DPA가 있어야 탑승 가능.</li>
+            <li>1월 성인 요금: 주말 1-Day ¥10,900 / <b>1/11(월·공휴일) ¥9,900</b> / 주말·공휴일 15시 <b>After 3 ¥7,900~</b>.</li>
+            <li>학생용 Campus Day Passport(¥7,900~)는 한국 학생증 인정 여부 사전 문의 후에만 구매.</li>
+          </ul>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="margin:0 0 8px;font-size:15px;font-weight:800;">📱 교통카드 (갤럭시 주의!)</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+            <li><b>갤럭시/안드로이드:</b> 해외용 Welcome Suica Mobile은 아이폰 전용(갤럭시 지원 2027 상반기 미정) → <b>하네다 T3 도착 후 개찰구 앞 실물 IC카드 구매!</b></li>
+            <li><b>아이폰:</b> App Store 「Welcome Suica Mobile」 발급 후 애플 월렛 충전 (유효기간 180일, 환불 불가 → 마지막 날 편의점 소진).</li>
+            <li>첫 충전 ¥3,000 권장, 잔액 ¥1,000 이하면 역 발매기에서 현금 충전.</li>
+          </ul>
+        </div>
+
+        <div class="card card-pad">
+          <h3 style="margin:0 0 8px;font-size:15px;font-weight:800;">🧾 2026.11~ 신(新) 면세 환급</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+            <li>매장에서는 <b>세금 포함 가격으로 결제</b> + 여권 제시·환급 등록 (동일 매장 하루 세전 ¥5,000 이상 → 쇼핑은 한 매장에 몰아서!).</li>
+            <li><b>⚠️ 출국일 하네다 T3에서 반드시 위탁수하물 맡기기 전에</b> 세관 단말에 여권 터치 후 환급!</li>
+            <li>쓰키지·아메요코·가챠·로커 대비 1인 현금 ¥15,000~20,000 + 100엔 동전 필수.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:14px;">
+        <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;">🚇 교통패스 손익 판정표</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>패스 / 카드</th><th>성인 가격</th><th>이번 일정 적용 분석</th><th>판정</th></tr>
+            </thead>
+            <tbody id="transitPassBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 3px;font-size:15px;font-weight:800;">🔎 구글맵 저장용 일본어 검색어 북마크 (24곳)</h3>
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">복사하거나 '구글맵 열기'를 누르면 스마트폰 구글맵 앱으로 바로 연결됩니다.</p>
+          </div>
+          <input id="mapSearchInput" oninput="renderMapBookmarks()" type="search" placeholder="가게·지역 필터..." class="input-ctrl" style="width:190px;" />
+        </div>
+        <div id="mapBookmarksGrid" class="grid-3"></div>
+      </div>
+
+      <div class="warn-callout">
+        ⚠️ <span id="finalWarnText"></span>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

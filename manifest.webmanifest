@@ -1,0 +1,19 @@
+{
+  "name": "도쿄 4박 5일 여행 일정표 (2027.01.08~01.12)",
+  "short_name": "도쿄 4박5일",
+  "description": "2027.01.08(금)~01.12(화) 4인 도쿄 4박 5일 1안·2안 인터랙티브 여행 일정표, 체크리스트, 예산 계산기 및 구글맵 북마크",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
